@@ -519,6 +519,13 @@ a.pol:hover{background:var(--gold-t);color:var(--black);transform:translateX(3px
 @media(max-width:720px){.lanes{grid-template-columns:1fr}.dc-home .dstart{flex-direction:column;align-items:flex-start}.road{height:108px}.truckwrap{width:210px}.truck{width:210px;height:92px}}
 @media(prefers-reduced-motion:reduce){.truckwrap{animation:none;left:calc(50% - 135px)}.roadline,.truck,.truck .wheel,.truck .spiral,.truck .puff{animation:none}.truck .puff{opacity:0}}
 
+
+header.top .wrap.nav{max-width:1400px}
+@media (min-width:821px){header.top .wrap.nav{padding-left:20px;padding-right:20px}}
+.navarr{flex:none;display:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--black);font:700 18px/1 var(--fb);cursor:pointer;align-items:center;justify-content:center;box-shadow:0 2px 8px -3px rgba(17,17,17,.3)}
+.navarr.show{display:flex}.navarr:hover{background:var(--gold-t);border-color:var(--gold)}
+@media (max-width:1500px) and (min-width:821px){nav.links button{font-size:13.5px;padding:11px 8px}nav.links button.hasm{padding-right:21px}nav.links button .cv{right:7px}.nav{gap:12px}}
+@media (max-width:820px){.navarr{display:none!important}}
 /* ===== Top-menu dropdowns ===== */
 nav.links button.hasm{padding-right:24px}
 nav.links button .cv{position:absolute;right:9px;top:50%;width:6px;height:6px;margin-top:-5px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.55;transition:transform .25s var(--ease)}
@@ -1307,6 +1314,19 @@ mm.addEventListener('keydown',e=>{if(e.key==='Escape'){const b=cur;close();if(b)
 nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!MENUS[key(b)])return;if(!fine()){e.stopPropagation();e.preventDefault();cur===b?close():open(b)}else close()},true);
 document.addEventListener('pointerdown',e=>{if(cur&&!e.target.closest('#mm')&&!e.target.closest('nav.links'))close()});
 addEventListener('scroll',()=>{if(cur&&Date.now()-opened>350)close()},{passive:true});addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;close()}});
+})();
+
+/* top-bar scrolling: arrows + mouse wheel when the tabs do not all fit */
+(function(){const nav=document.querySelector('nav.links');if(!nav)return;
+const L=document.createElement('button'),R=document.createElement('button');
+L.className=R.className='navarr';L.type=R.type='button';L.innerHTML='&#8249;';R.innerHTML='&#8250;';L.setAttribute('aria-label','Scroll tabs left');R.setAttribute('aria-label','Scroll tabs right');
+nav.parentNode.insertBefore(L,nav);nav.parentNode.insertBefore(R,nav.nextSibling);
+const upd=()=>{const o=nav.scrollWidth>nav.clientWidth+4;L.classList.toggle('show',o&&nav.scrollLeft>4);R.classList.toggle('show',o&&nav.scrollLeft<nav.scrollWidth-nav.clientWidth-4)};
+const go=d=>{try{nav.scrollBy({left:d*Math.max(220,nav.clientWidth*.6),behavior:'smooth'})}catch(e){nav.scrollLeft+=d*300}};
+L.onclick=()=>go(-1);R.onclick=()=>go(1);
+nav.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
+nav.addEventListener('wheel',e=>{if(nav.scrollWidth<=nav.clientWidth)return;const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(!d)return;e.preventDefault();nav.scrollLeft+=d},{passive:false});
+setTimeout(upd,100);setTimeout(upd,800);
 })();
 </script>
 </body>
