@@ -518,6 +518,23 @@ a.pol:hover{background:var(--gold-t);color:var(--black);transform:translateX(3px
 .lanes .lane{border-top:0}
 @media(max-width:720px){.lanes{grid-template-columns:1fr}.dc-home .dstart{flex-direction:column;align-items:flex-start}.road{height:108px}.truckwrap{width:210px}.truck{width:210px;height:92px}}
 @media(prefers-reduced-motion:reduce){.truckwrap{animation:none;left:calc(50% - 135px)}.roadline,.truck,.truck .wheel,.truck .spiral,.truck .puff{animation:none}.truck .puff{opacity:0}}
+
+/* ===== Top-menu dropdowns ===== */
+nav.links button.hasm{padding-right:24px}
+nav.links button .cv{position:absolute;right:9px;top:50%;width:6px;height:6px;margin-top:-5px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.55;transition:transform .25s var(--ease)}
+nav.links button.open .cv{transform:rotate(225deg);margin-top:-2px}
+#mm{position:absolute;z-index:40;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:none;background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:0 0 18px 18px;box-shadow:0 24px 48px -12px rgba(17,17,17,.28);padding:16px 18px 18px;max-height:min(70vh,560px);overflow:auto;opacity:0;transform:translateY(-6px);transition:opacity .18s,transform .22s var(--ease)}
+#mm.on{display:block}#mm.in{opacity:1;transform:none}
+#mm .mgo{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:0 0 12px;padding:11px 14px;border:0;border-radius:12px;background:var(--black);color:#fff;font:700 14px var(--fb);cursor:pointer;text-align:left}
+#mm .mgo b{color:var(--gold)}
+#mm .mcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 22px}
+#mm .mh{margin:6px 0 4px;font:800 11px var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-d)}
+#mm .mh button{all:unset;cursor:pointer;color:inherit}#mm .mh button:hover{text-decoration:underline}
+#mm .mi{display:block;width:100%;text-align:left;background:none;border:0;border-radius:9px;padding:8px 10px;font:600 14px/1.3 var(--fb);color:var(--ink);cursor:pointer}
+#mm .mi:hover,#mm .mi:focus-visible{background:var(--gold-t);outline:none}
+@media (hover:none),(max-width:820px){#mm{padding:12px 12px 14px;border-radius:0 0 16px 16px}#mm .mi{padding:12px 10px;min-height:44px;font-size:15px}#mm .mgo{min-height:48px}#mm .mh{margin-top:10px}#mm .mcols{grid-template-columns:1fr;gap:0}.sopf a{min-height:44px}.sopd summary,.sopl{min-height:48px}}
+#mm,#mm button,nav.links button{-webkit-tap-highlight-color:rgba(250,182,30,.25)}
+#mm .mi{touch-action:manipulation}
 /* ===== SOPs page ===== */
 .sopsearch{margin:0 0 18px}.sopsearch input{width:100%;max-width:520px;height:48px;border-radius:999px;border:1px solid var(--line2);background:#fff;font:500 16px var(--fb);padding:0 20px;box-shadow:var(--sh)}
 .sopsearch input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(250,182,30,.25)}
@@ -1123,10 +1140,10 @@ const SAFE_LINKS=[
 const SOP_BASE='https://ozinga.sharepoint.com/sites/RMSafety-FormsandSOPs/Shared%20Documents/LOTO%20Procedures/';
 const SOPS=[
  {sec:'Company SOPs',d:'',items:[
-  {n:'Office SOPs',d:'Office and HR procedures',u:'https://ozinga.sharepoint.com/sites/RevitalizeMixersTeam/Shared%20Documents/General/SOP%27s/Office%20SOPs'},
-  {n:'Parts SOPs',d:'Parts department procedures',u:'https://ozinga.sharepoint.com/sites/RevitalizeMixersTeam/Shared%20Documents/General/SOP%27s/Parts%20SOPs'},
-  {n:'Sales SOPs',d:'Sales procedures',u:'https://ozinga.sharepoint.com/sites/RevitalizeMixersTeam/Shared%20Documents/General/SOP%27s/Sales%20SOPs'},
-  {n:'Shop SOPs',d:'Shop and production procedures',u:'https://ozinga.sharepoint.com/sites/RevitalizeMixersTeam/Shared%20Documents/General/SOP%27s/Shop%20SOPs'},
+  {n:'Office SOPs',d:'Office and HR procedures',u:'https://ozinga.sharepoint.com/sites/RevitalizeMixersTeam/Shared%20Documents/General/SOP%27s/Office%20SOPs',files:[{n:'Rebuild Project Closeout Review',u:'https://ozinga.sharepoint.com/sites/RevitalizeMixersTeam/Shared%20Documents/General/SOP%27s/Office%20SOPs/COMPLETED%20Rebuild%20Project%20Closeout%20Review.docx?web=1'},{n:'Pre-Bill-Out Review and Final Invoicing Process SOP-006',u:'https://ozinga.sharepoint.com/sites/RevitalizeMixersTeam/Shared%20Documents/General/SOP%27s/Office%20SOPs/Pre-Bill-Out%20Review%20and%20Final%20Invoicing%20Process%20SOP-006.docx?web=1'},{n:'RMIS System SOP',u:'https://ozinga.sharepoint.com/sites/RevitalizeMixersTeam/Shared%20Documents/General/SOP%27s/Office%20SOPs/RMIS%20System%20SOP.docx?web=1'}]},
+  {n:'Parts SOPs',d:'Parts department procedures',u:'https://ozinga.sharepoint.com/sites/RevitalizeMixersTeam/Shared%20Documents/General/SOP%27s/Parts%20SOPs',files:[{n:'Parts Inventory & Repair Order (RO) SOP',u:'https://ozinga.sharepoint.com/sites/RevitalizeMixersTeam/Shared%20Documents/General/SOP%27s/Parts%20SOPs/COMPLETED%20Parts%20Inventory%20%26%20Repair%20Order%20%28RO%29%20SOP.docx?web=1'},{n:'SOP for Parts Ordering',u:'https://ozinga.sharepoint.com/sites/RevitalizeMixersTeam/Shared%20Documents/General/SOP%27s/Parts%20SOPs/COMPLETED%20SOP%20for%20Parts%20Ordering.docx?web=1'}]},
+  {n:'Sales SOPs',d:'Sales procedures',u:'https://ozinga.sharepoint.com/sites/RevitalizeMixersTeam/Shared%20Documents/General/SOP%27s/Sales%20SOPs',files:[{n:'Dealer Agreement SOP',u:'https://ozinga.sharepoint.com/sites/RevitalizeMixersTeam/Shared%20Documents/General/SOP%27s/Sales%20SOPs/COMPLETED%20Dealer%20Agreement%20SOP.docx?web=1'},{n:'Quote Development & Approval Process standard agreement SOP',u:'https://ozinga.sharepoint.com/sites/RevitalizeMixersTeam/Shared%20Documents/General/SOP%27s/Sales%20SOPs/COMPLETED%20Quote%20Development%20%26%20Approval%20Process%20standard%20agreement%20SOP.docx?web=1'},{n:'Recommended Repair Quote Developmental Approval Process SOP',u:'https://ozinga.sharepoint.com/sites/RevitalizeMixersTeam/Shared%20Documents/General/SOP%27s/Sales%20SOPs/COMPLETED%20Recommended%20Repair%20Quote%20Developmental%20Approval%20Process%20SOP.docx?web=1'}]},
+  {n:'Shop SOPs',d:'Shop and production procedures',u:'https://ozinga.sharepoint.com/sites/RevitalizeMixersTeam/Shared%20Documents/General/SOP%27s/Shop%20SOPs',files:[{n:'Pre refurb inspection',u:'https://ozinga.sharepoint.com/sites/RevitalizeMixersTeam/Shared%20Documents/General/SOP%27s/Shop%20SOPs/COMPLETED%20Pre%20refurb%20inspection.docx?web=1'},{n:'Sand Blast SOP',u:'https://ozinga.sharepoint.com/sites/RevitalizeMixersTeam/Shared%20Documents/General/SOP%27s/Shop%20SOPs/COMPLETED%20Sand%20Blast%20SOP.docx?web=1'},{n:'SOP QC inspection',u:'https://ozinga.sharepoint.com/sites/RevitalizeMixersTeam/Shared%20Documents/General/SOP%27s/Shop%20SOPs/COMPLETED%20SOP%20QC%20inspection.docx?web=1'},{n:'SOP Warranty',u:'https://ozinga.sharepoint.com/sites/RevitalizeMixersTeam/Shared%20Documents/General/SOP%27s/Shop%20SOPs/COMPLETED%20SOP%20Warranty.docx?web=1'},{n:'Tool Program Ordering SOP',u:'https://ozinga.sharepoint.com/sites/RevitalizeMixersTeam/Shared%20Documents/General/SOP%27s/Shop%20SOPs/COMPLETED%20Tool%20Program%20Ordering%20SOP.docx?web=1'},{n:'Tool Program SOP',u:'https://ozinga.sharepoint.com/sites/RevitalizeMixersTeam/Shared%20Documents/General/SOP%27s/Shop%20SOPs/COMPLETED%20Tool%20Program%20SOP.docx?web=1'},{n:'Warranty SOP',u:'https://ozinga.sharepoint.com/sites/RevitalizeMixersTeam/Shared%20Documents/General/SOP%27s/Shop%20SOPs/Warranty%20SOP.docx?web=1'}]},
   {n:'All Company SOPs',d:'Open the full SOPs folder',u:'https://ozinga.sharepoint.com/:f:/s/RevitalizeMixersTeam/IgA8R3vzlV3YTIeNSzWeqhO2ASttwzEPWdx7oofsCT55PSQ'}]},
  {sec:'Safety',d:'Safety procedures and programs',items:[
   {n:'Lockout/Tagout (LOTO) Procedures',d:'Equipment-specific energy control procedures',u:'https://ozinga.sharepoint.com/:f:/s/RMSafety-FormsandSOPs/IgBcmKihbOH8S6KFDiHQ2F9aAUrFc1d06Ai0Op0JzPYPANc?e=IeFWar',files:[
@@ -1243,6 +1260,54 @@ function tkPrint(){document.body.classList.add('pt');const u=()=>{document.body.
 
 function renderWeekCard(){const e=document.getElementById('tipHome');if(!e)return;const n=tkWeek(),w=TALKS.weeks[n-1];e.innerHTML=`<div class="tipcard"><div class="tic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 7.6-8 9-4.8-1.4-8-4.5-8-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></div><div class="tt"><h3>This week's safety talk · Week ${n} of 52</h3><p><b>${w.t}</b>${w.h?'<br><span style="color:var(--muted);font-size:15px">Hazards: '+w.h+'</span>':''}</p></div><div class="btns" style="margin:0"><button class="btn pri" style="padding:10px 18px" onclick="goTalks();setTimeout(()=>openTalk(${n}),350)">Open this week's talk</button></div></div>`}
 renderTalks();renderWeekCard();
+
+/* ===== Top-menu dropdowns. Edit the MENUS list to change what each top tab shows. ===== */
+(function(){
+const nav=document.querySelector('nav.links');if(!nav)return;
+const cf=cs=>Object.keys(FORMS).filter(k=>cs.includes(FORMS[k].cat)).map(k=>({t:FORMS[k].n,fn:()=>openForm(k)}));
+const op=u=>()=>window.open(u,'_blank','noopener');
+const sl=SAFE_LINKS.filter(l=>l.u&&!/Near Miss SOP|Authorizing|Lockout/.test(l.n)).map(l=>({t:l.n,fn:op(l.u)}));
+const sg=SOPS.find(g=>g.sec==='Safety'),cg=SOPS.find(g=>g.sec==='Company SOPs');
+const col=(it)=>({h:it.n,hf:op(it.u),items:(it.files||[]).map(f=>({t:f.n,fn:op(f.u)}))});
+const cats=[...new Set(Object.keys(FORMS).map(k=>FORMS[k].cat))];
+const MENUS={
+ chk:{go:'Manager Checklist',cols:CHK.map(g=>({h:g[0],items:g[1].map(it=>({t:it[0],fn:()=>show('chk')}))}))},
+ disc:{go:'Discipline Center',cols:[{h:'Tools',items:[{t:'Which discipline process?',fn:()=>show('disc')},{t:'Attendance points (shop)',fn:()=>show('att')},{t:'Performance and conduct documentation',fn:()=>show('std')}]},{h:'Forms',items:cf(['Shop attendance','Conduct and performance','Drug & alcohol'])}]},
+ safe:{go:'Safety',cols:[{h:'On this page',items:[{t:'Safety rules at a glance',fn:()=>show('safe')},{t:'Weekly safety talks',fn:()=>goTalks()}]},{h:'Forms',items:cf(['Safety'])},{h:'Safety documents',items:sl},...sg.items.map(col)]},
+ rev:{go:'Reviews',cols:[{h:'Reviews',items:[{t:'30/60/90 day reviews',fn:()=>show('rev')},{t:'Guided check-in questions',fn:()=>goGuided()}]},{h:'Forms',items:cf(['New-hire check-ins (30/60/90 day)','Reviews and goal setting'])}]},
+ rep:{go:'Report a Concern',cols:[{h:'Who do I report to?',items:[{t:'An employee reported a concern, or I saw it',fn:()=>{show('rep');setTimeout(()=>rhr(1),60)}},{t:'The concern involves HR or leadership',fn:()=>{show('rep');setTimeout(()=>rhr(2),60)}},{t:'Someone is in danger (call 911)',fn:()=>{show('rep');setTimeout(()=>rhr(3),60)}}]}]},
+ forms:{go:'Forms',cols:cats.map(c=>({h:c,items:cf([c])}))},
+ sops:{go:'SOPs & Manuals',cols:[...cg.items.map(col),...sg.items.map(col),...SOPS.filter(g=>g.sec==='Truck & Part Manuals').flatMap(g=>g.items.map(col))]},
+ pol:{go:null,cols:[{h:'Policy categories',items:Object.keys(POL).map(c=>({t:c,fn:()=>{goPol();setTimeout(()=>{const b=[...document.querySelectorAll('#pf button')].find(x=>x.textContent===c);if(b)b.click()},120)}}))}]}
+};
+const btns=[...nav.querySelectorAll('button')];
+const key=b=>b.dataset.v||(/goPol/.test(b.getAttribute('onclick')||'')?'pol':'');
+const mm=document.createElement('div');mm.id='mm';mm.setAttribute('role','menu');document.body.appendChild(mm);
+let cur=null,tm=0,opened=0,lw=innerWidth;
+const fine=()=>matchMedia('(hover:hover) and (pointer:fine)').matches;
+btns.forEach(b=>{const k=key(b);if(MENUS[k]){b.classList.add('hasm');b.setAttribute('aria-haspopup','true');b.insertAdjacentHTML('beforeend','<i class="cv" aria-hidden="true"></i>')}});
+function close(){clearTimeout(tm);if(cur)cur.classList.remove('open');cur=null;mm.classList.remove('in');setTimeout(()=>{if(!cur)mm.classList.remove('on')},180)}
+function open(b){const m=MENUS[key(b)];if(!m)return;clearTimeout(tm);if(cur&&cur!==b)cur.classList.remove('open');cur=b;b.classList.add('open');
+ const E=t=>t.replace(/&/g,'&amp;');
+ mm.innerHTML=(m.go?`<button class="mgo" data-go="1">Open the ${E(m.go)} page <b>→</b></button>`:'')+'<div class="mcols">'+m.cols.map((c,i)=>`<div>${c.h?`<div class="mh">${c.hf?`<button data-c="${i}" data-h="1">${E(c.h)} →</button>`:E(c.h)}</div>`:''}${c.items.map((it,j)=>`<button class="mi" role="menuitem" data-c="${i}" data-i="${j}">${E(it.t)}</button>`).join('')}</div>`).join('')+'</div>';
+ mm.onclick=e=>{const t=e.target.closest('button');if(!t)return;const mk=MENUS[key(b)];close();if(t.dataset.go){b.click_go?b.click_go():b.dispatchEvent(new CustomEvent('go'));return}
+  const c=mk.cols[+t.dataset.c];(t.dataset.h?c.hf:c.items[+t.dataset.i].fn)()};
+ mm.classList.add('on');const r=b.getBoundingClientRect(),w=Math.min(innerWidth-16,Math.max(m.cols.length>2?720:460,r.width));mm.style.width=w+'px';
+ const sy=window.pageYOffset||document.documentElement.scrollTop||0,sx=window.pageXOffset||0;mm.style.left=(sx+Math.max(8,Math.min(r.left,innerWidth-w-8)))+'px';mm.style.top=(sy+r.bottom+2)+'px';opened=Date.now();requestAnimationFrame(()=>mm.classList.add('in'))}
+btns.forEach(b=>{const k=key(b);if(!MENUS[k])return;
+ b.addEventListener('mouseenter',()=>{if(fine())open(b)});
+ b.addEventListener('mouseleave',()=>{if(fine())tm=setTimeout(close,220)});
+ b.addEventListener('go',()=>{const o=b.getAttribute('onclick');if(o)new Function(o).call(b)});
+ b.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();open(b);const f=mm.querySelector('.mi');if(f)f.focus()}});
+});
+mm.addEventListener('mouseenter',()=>clearTimeout(tm));
+mm.addEventListener('mouseleave',()=>{if(fine())tm=setTimeout(close,220)});
+mm.addEventListener('keydown',e=>{if(e.key==='Escape'){const b=cur;close();if(b)b.focus()}});
+/* touch: first tap opens the menu (its first row opens the page); desktop: click goes straight to the page */
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!MENUS[key(b)])return;if(!fine()){e.stopPropagation();e.preventDefault();cur===b?close():open(b)}else close()},true);
+document.addEventListener('pointerdown',e=>{if(cur&&!e.target.closest('#mm')&&!e.target.closest('nav.links'))close()});
+addEventListener('scroll',()=>{if(cur&&Date.now()-opened>350)close()},{passive:true});addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;close()}});
+})();
 </script>
 </body>
 </html>
