@@ -518,6 +518,25 @@ a.pol:hover{background:var(--gold-t);color:var(--black);transform:translateX(3px
 .lanes .lane{border-top:0}
 @media(max-width:720px){.lanes{grid-template-columns:1fr}.dc-home .dstart{flex-direction:column;align-items:flex-start}.road{height:108px}.truckwrap{width:210px}.truck{width:210px;height:92px}}
 @media(prefers-reduced-motion:reduce){.truckwrap{animation:none;left:calc(50% - 135px)}.roadline,.truck,.truck .wheel,.truck .spiral,.truck .puff{animation:none}.truck .puff{opacity:0}}
+/* ===== SOPs page ===== */
+.sopsearch{margin:0 0 18px}.sopsearch input{width:100%;max-width:520px;height:48px;border-radius:999px;border:1px solid var(--line2);background:#fff;font:500 16px var(--fb);padding:0 20px;box-shadow:var(--sh)}
+.sopsearch input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(250,182,30,.25)}
+.sopl,.sopd{display:block;border-left:6px solid var(--gold);color:inherit;text-decoration:none}
+.sopl{display:flex;align-items:center;justify-content:space-between;gap:12px;transition:transform .25s var(--ease),box-shadow .25s}
+.sopl:hover{transform:translateY(-3px)}
+.sopl b,.sopd summary b{display:block;font:700 19px var(--fh);color:var(--navy)}
+.sopl small,.sopd summary small{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.sopl i{font-style:normal;font-size:22px;color:var(--gold-d)}
+.sopd summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sopd summary::-webkit-details-marker{display:none}
+.sopd summary i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--black);position:relative;transition:transform .25s var(--ease)}
+.sopd summary i:after{content:"";position:absolute;left:9px;top:9px;width:7px;height:7px;border-right:2.5px solid var(--gold);border-bottom:2.5px solid var(--gold);transform:rotate(45deg)}
+.sopd[open] summary i{transform:rotate(180deg)}
+.sopf{display:grid;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.sopf a{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;background:var(--paper);border:1px solid var(--line);color:var(--ink);font-weight:600;text-decoration:none;transition:border-color .2s,background .2s}
+.sopf a:hover{border-color:var(--gold);background:var(--gold-t)}
+.sopf a svg{color:var(--gold-d);flex:none}
+.sopf a.all{background:transparent;border-style:dashed;color:var(--gold-d);justify-content:flex-end}
 /* ===== Weekly Safety Talk Library ===== */
 .wtl{position:relative;overflow:hidden;isolation:isolate;margin:0 0 26px;border-radius:28px;color:#fff;background:radial-gradient(900px 380px at 100% -10%,rgba(250,182,30,.28),transparent 60%),linear-gradient(160deg,#1d1b18,#0b0b0a);box-shadow:0 30px 60px -28px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.07);padding:34px 34px 30px}
 .wtl:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(ellipse 70% 90% at 90% 0,#000 5%,transparent 70%);mask-image:radial-gradient(ellipse 70% 90% at 90% 0,#000 5%,transparent 70%)}
@@ -588,6 +607,7 @@ a.pol:hover{background:var(--gold-t);color:var(--black);transform:translateX(3px
   <button data-v="rev" onclick="show('rev')">Reviews</button>
   <button data-v="rep" onclick="show('rep')">Report a Concern</button>
   <button onclick="goPol()">Policies</button>
+  <button data-v="sops" onclick="show('sops')">SOPs &amp; Manuals</button>
   <button data-v="forms" onclick="show('forms')">Forms</button>
  </nav></div></header>
 
@@ -792,7 +812,7 @@ a.pol:hover{background:var(--gold-t);color:var(--black);transform:translateX(3px
 </div>
 </main>
 
-<main id="rev" class="view"></main><main id="rep" class="view"></main><main id="forms" class="view"></main><main id="safe" class="view"></main><main id="chk" class="view"></main>
+<main id="rev" class="view"></main><main id="rep" class="view"></main><main id="sops" class="view"></main><main id="forms" class="view"></main><main id="safe" class="view"></main><main id="chk" class="view"></main>
 <a class="hrfab" href="tel:2197429281" aria-label="Call HR"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg><span><b>HR · Hannah Matulis</b><small>(219) 742-9281</small></span></a>
 <div id="gm" class="gm" hidden role="dialog" aria-modal="true" aria-labelledby="gt"><div class="gbox" id="gb"></div></div>
 <div id="toast" class="toast" hidden></div>
@@ -1065,8 +1085,7 @@ $('#pf').innerHTML=['All',...Object.keys(POL)].map(c=>`<button class="${c==='All
 document.querySelectorAll('#pf button').forEach(b=>b.onclick=()=>{pc=b.textContent;document.querySelectorAll('#pf button').forEach(x=>x.classList.toggle('on',x===b));fp()});fp();
 /* tiles: edit the u:'' web address for each tile */
 const TILES=[{n:'Paycom',u:'',i:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>`},
- {n:'Company SOPs',u:'https://ozinga.sharepoint.com/:f:/s/RevitalizeMixersTeam/IgA8R3vzlV3YTIeNSzWeqhO2ASttwzEPWdx7oofsCT55PSQ?e=3QbZrU',i:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l1 2h3v15H5V6h3z"/><path d="M9 12h6M9 16h6"/></svg>`},
- {n:'Truck and Part Manuals',u:'https://ozinga.sharepoint.com/:f:/s/RevitalizeMixersTeam/IgD9O8PMLsxYQpkKoDkDZrJMAedE-ZpPfuKOutauGcuVGjc?e=dAf42u',i:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21V5M9 7h6"/></svg>`},
+ {n:'SOPs & Manuals',a:'sops',i:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21V5M9 7h6M9 11h6"/></svg>`},
  {n:'Safety',a:'safety',i:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></svg>`},
  {n:'Weekly Safety Talks',a:'talks',i:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 14.5l2.2 2.2 4.3-4.4"/></svg>`},
  {n:'New Hire Safety Training',u:'https://ozinga.sharepoint.com/:f:/s/RMSafety-FormsandSOPs/IgALt0d_PTymQodiDp13EXcSASfBEO8m6ClAZchDq7vu2BA?e=bMcGci',i:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 7.6-8 9-4.8-1.4-8-4.5-8-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>`},
@@ -1077,7 +1096,7 @@ function goSafety(){show('safe')}
 function goTalks(){show('safe');setTimeout(()=>{const e=document.getElementById('talkLib');if(e)try{e.scrollIntoView({behavior:RM()?'auto':'smooth',block:'start'})}catch(x){e.scrollIntoView()}},120)}
 /* EMAIL TILES: put the address in m:'' (for example m:'it@company.com'). It opens a new Outlook email to that address. */
 const mailHref=t=>'https://outlook.office.com/mail/deeplink/compose?to='+encodeURIComponent(t.m)+'&subject='+encodeURIComponent(t.subj||'')+'&body='+(t.body||'');
-$('#tiles').innerHTML=TILES.map((t,i)=>t.m!==undefined?`<a class="tile" href="#" onclick="openMail(${i});return false"><i>${t.i}</i>${t.n}</a>`:t.a==='safety'?`<a class="tile" href="#" onclick="goSafety();return false"><i>${t.i}</i>${t.n}</a>`:t.a==='talks'?`<a class="tile" href="#" onclick="goTalks();return false"><i>${t.i}</i>${t.n}</a>`:(t.u?`<a class="tile" href="${t.u}" target="_blank" rel="noopener"><i>${t.i}</i>${t.n}</a>`:`<a class="tile" href="#" onclick="toast('This link is added when the address is set.');return false"><i>${t.i}</i>${t.n}</a>`)).join('');
+$('#tiles').innerHTML=TILES.map((t,i)=>t.m!==undefined?`<a class="tile" href="#" onclick="openMail(${i});return false"><i>${t.i}</i>${t.n}</a>`:t.a==='safety'?`<a class="tile" href="#" onclick="goSafety();return false"><i>${t.i}</i>${t.n}</a>`:t.a==='talks'?`<a class="tile" href="#" onclick="goTalks();return false"><i>${t.i}</i>${t.n}</a>`:t.a==='sops'?`<a class="tile" href="#" onclick="show('sops');return false"><i>${t.i}</i>${t.n}</a>`:(t.u?`<a class="tile" href="${t.u}" target="_blank" rel="noopener"><i>${t.i}</i>${t.n}</a>`:`<a class="tile" href="#" onclick="toast('This link is added when the address is set.');return false"><i>${t.i}</i>${t.n}</a>`)).join('');
 function copyText(x){const done=()=>toast('Copied: '+x);try{navigator.clipboard.writeText(x).then(done,()=>{fb()})}catch(e){fb()}function fb(){const a=document.createElement('textarea');a.value=x;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()}}
 function openMail(i){const t=TILES[i];$('#gb').innerHTML=`<button class="gx" onclick="closeGuide()" aria-label="Close">×</button><span class="tag">IT</span><h2 id="gt" style="margin-top:8px">IT Helpdesk</h2><p style="font-size:16px">Email the IT Helpdesk for <b>any IT request</b>: computers, accounts and passwords, email, printers, and system access.</p><p style="font-size:22px;font-weight:700;color:var(--navy);margin:12px 0;word-break:break-all">${t.m}</p><div class="btns"><a class="btn pri" href="${mailHref(t)}" target="_blank" rel="noopener">Open an email in Outlook</a><button class="btn sec" onclick="copyText('${t.m}')">Copy the address</button></div>`;placeModal();$('#gm').querySelector('.gx').focus()}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]');if(a){a.target='_blank';a.rel='noopener noreferrer'}});
@@ -1088,16 +1107,45 @@ const SAFE_LINKS=[
  {n:'Safety incident report template',d:'Print, fill out, and turn in immediately to Nate Bennett',u:'https://ozinga.sharepoint.com/:w:/s/RMSafety-FormsandSOPs/IQA3CHQ_mYY-SIUPBDizOBXsAcaC7hnHwhVkKmOZDrnmFXg?e=0mo3Aw'},
  {n:'New Hire - Safety Training',d:'Safety training materials for new hires',u:'https://ozinga.sharepoint.com/:f:/s/RMSafety-FormsandSOPs/IgALt0d_PTymQodiDp13EXcSASfBEO8m6ClAZchDq7vu2BA?e=bMcGci'},
  {n:'Forklift Operator Handbook',d:'Handbook for forklift operators',u:'https://ozinga.sharepoint.com/:f:/s/RMSafety-FormsandSOPs/IgB66fgq3TbiQba2yErbLnw0ASEq1ulHEljjdv3YG8McEwc?e=iDh2g0'},
- {n:'Lockout/tagout program and procedures',d:'Energy-control program and equipment procedures',u:''},
+ {n:'Lockout/tagout program and procedures',d:'Energy-control program and equipment procedures',u:'https://ozinga.sharepoint.com/:f:/s/RMSafety-FormsandSOPs/IgBcmKihbOH8S6KFDiHQ2F9aAUrFc1d06Ai0Op0JzPYPANc?e=IeFWar'},
  {n:'PPE hazard assessment',d:'Required PPE by task and area',u:''},
  {n:'Safety data sheets (SDS)',d:'Chemical and paint product information',u:''},
- {n:'Emergency routes and assembly points',d:'Evacuation and weather-shelter maps',u:''}];
+ {n:'Emergency routes and assembly points',d:'Evacuation and weather-shelter maps',u:''},
+ {n:'Near Miss SOP',d:'How near misses are reported and handled',u:'https://ozinga.sharepoint.com/:f:/s/RMSafety-FormsandSOPs/IgAHKxCiHQe5SqvltX31Cd-hAcdr4ciYHqLW4iL7Mh8ZucM?e=unBdNA'},
+ {n:'Authorizing Post-Incident Medical Treatment and Drug/Alcohol Testing SOP',d:'Incident reporting: verbal authorization procedure',u:'https://ozinga.sharepoint.com/:f:/s/RMSafety-FormsandSOPs/IgCuqFIYNswuQ6wbZ1FsjMk_Afb_uf8kf1vFuny0C06Pi9w?e=bBpqYd'}];
 /* Documents list: built from FORMS and SAFE_LINKS so names and links always match. Entry: [name, filter category, type, url, sub-label] */
 (function(){const F=k=>[FORMS[k].n,k==='nm'||k==='si'||k==='rs'?'Safety':'HR',k==='si'?'Template':'Form',FORMS[k].url,FORMS[k].cat];
  docs=[...['sac','svw','sww','ssus','exc','vw','ec','ew','epip','spip','esus','sterm','r30','r60','r90','q','nm','si','rs'].map(F),
- ['Safety Handbook','Safety','Folder',SAFE_LINKS[0].u,'Safety'],['New Hire - Safety Training','Safety','Folder',SAFE_LINKS[2].u,'Safety'],['Forklift Operator Handbook','Safety','Folder',SAFE_LINKS[3].u,'Safety'],
+ ['Safety Handbook','Safety','Folder',SAFE_LINKS[0].u,'Safety'],['New Hire - Safety Training','Safety','Folder',SAFE_LINKS[2].u,'Safety'],['Forklift Operator Handbook','Safety','Folder',SAFE_LINKS[3].u,'Safety'],['Lockout/Tagout (LOTO) Procedures','Safety','SOP',SAFE_LINKS[4].u,'Safety'],['Near Miss SOP','Safety','SOP',SAFE_LINKS[8].u,'Safety'],['Authorizing Post-Incident Medical Treatment and Drug/Alcohol Testing SOP','Safety','SOP',SAFE_LINKS[9].u,'Safety'],
  ['Employee Handbook','HR','Folder',HANDBOOK,'HR'],
  ['No-Call / No-Show Documentation Guide','HR','PDF','','Link coming soon'],['Paint Shop Quality Checklist','Quality','SOP','','Link coming soon']];fd()})();
+/* ===== SOPs & Manuals page. To add a document: add a line to the right section. Items with files: [...] show as a dropdown. ===== */
+const SOP_BASE='https://ozinga.sharepoint.com/sites/RMSafety-FormsandSOPs/Shared%20Documents/LOTO%20Procedures/';
+const SOPS=[
+ {sec:'Company SOPs',d:'',items:[
+  {n:'Office SOPs',d:'Office and HR procedures',u:'https://ozinga.sharepoint.com/sites/RevitalizeMixersTeam/Shared%20Documents/General/SOP%27s/Office%20SOPs'},
+  {n:'Parts SOPs',d:'Parts department procedures',u:'https://ozinga.sharepoint.com/sites/RevitalizeMixersTeam/Shared%20Documents/General/SOP%27s/Parts%20SOPs'},
+  {n:'Sales SOPs',d:'Sales procedures',u:'https://ozinga.sharepoint.com/sites/RevitalizeMixersTeam/Shared%20Documents/General/SOP%27s/Sales%20SOPs'},
+  {n:'Shop SOPs',d:'Shop and production procedures',u:'https://ozinga.sharepoint.com/sites/RevitalizeMixersTeam/Shared%20Documents/General/SOP%27s/Shop%20SOPs'},
+  {n:'All Company SOPs',d:'Open the full SOPs folder',u:'https://ozinga.sharepoint.com/:f:/s/RevitalizeMixersTeam/IgA8R3vzlV3YTIeNSzWeqhO2ASttwzEPWdx7oofsCT55PSQ'}]},
+ {sec:'Safety',d:'Safety procedures and programs',items:[
+  {n:'Lockout/Tagout (LOTO) Procedures',d:'Equipment-specific energy control procedures',u:'https://ozinga.sharepoint.com/:f:/s/RMSafety-FormsandSOPs/IgBcmKihbOH8S6KFDiHQ2F9aAUrFc1d06Ai0Op0JzPYPANc?e=IeFWar',files:[
+   {n:'Wheel Loaders',u:SOP_BASE+'LOTO%20-%20Wheel%20Loaders/LOTO%20Wheel%20Loaders.docx?web=1'},
+   {n:'Rear Discharge Mixer',u:SOP_BASE+'LOTO%20-%20Rear%20Discharge%20Mixer/LOTO%20Rear%20Discharge%20Mixer.docx?web=1'},
+   {n:'Front Discharge Mixer',u:SOP_BASE+'LOTO%20-%20Front%20Discharge%20Mixer/LOTO%20-%20Front%20Discharge%20Mixer.docx?web=1'}]},
+  {n:'Near Miss SOP',d:'How near misses are reported and handled',u:'https://ozinga.sharepoint.com/:f:/s/RMSafety-FormsandSOPs/IgAHKxCiHQe5SqvltX31Cd-hAcdr4ciYHqLW4iL7Mh8ZucM?e=unBdNA'},
+  {n:'Authorizing Post-Incident Medical Treatment and Drug/Alcohol Testing',d:'Incident reporting: Verbal Authorization SOP',u:'https://ozinga.sharepoint.com/:f:/s/RMSafety-FormsandSOPs/IgCuqFIYNswuQ6wbZ1FsjMk_Afb_uf8kf1vFuny0C06Pi9w?e=bBpqYd'}]},
+ {sec:'Truck & Part Manuals',d:'Manuals for trucks and parts',items:[{n:'Truck and Part Manuals',d:'Open the manuals folder',u:'https://ozinga.sharepoint.com/:f:/s/RevitalizeMixersTeam/IgD9O8PMLsxYQpkKoDkDZrJMAedE-ZpPfuKOutauGcuVGjc'}]}];
+let sopQ='';
+function sopOpen(u){window.open(u,'_blank','noopener')}
+function sopCard(it){const ic='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 00-1 1v16a1 1 0 001 1h12a1 1 0 001-1V8z"/><path d="M14 3v5h5"/></svg>';
+ if(it.files)return `<details class="card sopd"><summary><span><b>${it.n}</b><small>${it.d}</small></span><i aria-hidden="true"></i></summary><div class="sopf">${it.files.map(f=>`<a href="${f.u}" target="_blank" rel="noopener">${ic}${f.n}</a>`).join('')}<a class="all" href="${it.u}" target="_blank" rel="noopener">Open the whole folder →</a></div></details>`;
+ return `<a class="card sopl" href="${it.u}" target="_blank" rel="noopener"><span><b>${it.n}</b><small>${it.d}</small></span><i aria-hidden="true">→</i></a>`}
+function renderSops(){const q=sopQ.trim().toLowerCase(),m=it=>!q||(it.n+' '+it.d+' '+(it.files||[]).map(f=>f.n).join(' ')).toLowerCase().includes(q);let h='';
+ SOPS.forEach(g=>{const it=g.items.filter(m);if(q&&!it.length)return;h+=`<section class="blk"><div class="sh"><h2>${g.sec}</h2></div>`+(it.length?`<div class="cc">${it.map(sopCard).join('')}</div>`:`<p style="margin:0;color:var(--muted)">Documents for this section are coming soon.</p>`)+'</section>'});
+ if(!h.trim())h='<p style="color:var(--muted)">No matches. Try a different word.</p>';$('#sopl').innerHTML=h}
+$('#sops').innerHTML=hero('SOPs &amp; Manuals','Standard operating procedures and manuals, organized by area. Links open in a new tab.')+`<div class="wrap pull"><div class="sopsearch"><input id="sopq" type="search" placeholder="Search SOPs and manuals (LOTO, near miss, manuals)" aria-label="Search SOPs and manuals" oninput="sopQ=this.value;renderSops()"></div><div id="sopl"></div></div>`;
+renderSops();
 function openLink(i){const u=SAFE_LINKS[i].u;if(u)window.open(u,'_blank','noopener');else toast('Link not added yet. It is set in the SAFE_LINKS list in the hub file.')}
 const ul=a=>'<ul style="margin:0 0 6px;padding-left:20px;font-size:15px">'+a.map(x=>'<li style="margin:4px 0">'+x+'</li>').join('')+'</ul>';
 const SAFEQ=[
@@ -1140,7 +1188,7 @@ $('#safe').innerHTML=hero('Safety','Report near misses and incidents, find the S
 steps([["Walk your area before each shift","Look for blocked exits, damaged equipment, missing guards, spills, and PPE that is missing or worn out. Fix it or report it.","Start of shift","You"],["Ensure proper training before you assign work","Only trained and authorized employees do forklift, lockout/tagout, rigging, hot work, or respirator tasks. Ask Safety if you are unsure.","Every assignment","You"],["Enforce phone and headphone rules","Personal phones are only authorized for work use, and no more than one earbud in safety-sensitive areas. Supervisors may approve a limited exception.","Every shift","You"],["Fire watch: stop all hot work 30 minutes before you leave","Stop all hot work 30 minutes before you leave to make sure no fires start. Example: if your shift ends at 3:30 pm, stop hot work at 3:00 pm.","End of shift","You"],["When someone reports a near miss or stops work","Thank them. Make the area safe. Do not blame or retaliate. Make sure a near miss report is submitted the same day. <a href=\"https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=kglVhz1O10GyItWMb32UCwyixMgAzDlLqwgO_tEhCwdUN1RFTEdYMks2N000TDNHWTkwR1RTRUxGVCQlQCN0PWcu\" target=\"_blank\" rel=\"noopener\" style=\"font-weight:700;color:var(--gold-d);text-decoration:underline\">Near Miss Incident Report – Fill out form</a>","Same day","You"],["If there is an incident","Make the area safe, then print the incident report, fill it out, and turn it in immediately to Nate Bennett. <a href=\"https://ozinga.sharepoint.com/:w:/s/RMSafety-FormsandSOPs/IQA3CHQ_mYY-SIUPBDizOBXsAcaC7hnHwhVkKmOZDrnmFXg?e=0mo3Aw\" target=\"_blank\" rel=\"noopener\" style=\"font-weight:700;color:var(--gold-d);text-decoration:underline\">Safety Incident Report – Download the form</a>","Immediately","You"],["Follow up","Make sure the hazard is fixed. Tell the person who reported it what was done.","Within 7 days","You + Safety"],["Hold a short safety talk","Open this week's talk in the Weekly Safety Talks library at the top of this page. Read the talking points, ask the questions, and review the action items. <a href=\"#talkLib\" onclick=\"openTalk(tkWeek());return false\" style=\"font-weight:700;color:var(--gold-d);text-decoration:underline\">Open this week's talk</a>","Weekly","You"]])+
 `</section>
 <section class="blk"><div class="sh"><h2>Safety rules at a glance</h2></div><p style="margin:0 0 8px;font-size:14px;color:var(--muted)">A summary of the Safety Handbook. The full handbook and task-specific training always come first.</p>${acc(SAFEQ)}</section>
-<section class="blk"><div class="sh"><h2>Safety links and documents</h2></div><div class="cc" id="slinks"></div><p style="margin:12px 0 0;font-size:13px;color:var(--muted)">Links open in a new tab. <span class="note">Admin: add each address in the SAFE_LINKS list</span></p></section>
+<section class="blk"><div class="sh"><h2>Safety links and documents</h2></div><div class="cc" id="slinks"></div><p style="margin:12px 0 0;font-size:13px;color:var(--muted)">Links open in a new tab.</p></section>
 <section class="blk"><div class="sh"><h2>Contact Safety</h2></div>
  <div class="card feature"><p style="margin:0 0 4px;color:var(--muted)">Send questions, concerns, and ideas to the Safety Committee:</p><p style="margin:0 0 18px"><a href="mailto:revsafety@revitalizemixers.com" style="font:700 clamp(20px,3vw,28px) var(--fh);color:var(--gold-d)">revsafety@revitalizemixers.com</a></p>
  <h3 style="font-size:20px;margin:0 0 10px">Safety Committee</h3>
