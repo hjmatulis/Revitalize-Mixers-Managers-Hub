@@ -1135,12 +1135,11 @@ const SAFE_LINKS=[
  {n:'PPE hazard assessment',d:'Required PPE by task and area',u:''},
  {n:'Safety data sheets (SDS)',d:'Chemical and paint product information',u:''},
  {n:'Emergency routes and assembly points',d:'Evacuation and weather-shelter maps',u:''},
- {n:'Near Miss SOP',d:'How near misses are reported and handled',u:'https://ozinga.sharepoint.com/:f:/s/RMSafety-FormsandSOPs/IgAHKxCiHQe5SqvltX31Cd-hAcdr4ciYHqLW4iL7Mh8ZucM?e=unBdNA'},
- {n:'Authorizing Post-Incident Medical Treatment and Drug/Alcohol Testing SOP',d:'Incident reporting: verbal authorization procedure',u:'https://ozinga.sharepoint.com/:f:/s/RMSafety-FormsandSOPs/IgCuqFIYNswuQ6wbZ1FsjMk_Afb_uf8kf1vFuny0C06Pi9w?e=bBpqYd'}];
+ {n:'Near Miss SOP',d:'How near misses are reported and handled',u:'https://ozinga.sharepoint.com/:f:/s/RMSafety-FormsandSOPs/IgAHKxCiHQe5SqvltX31Cd-hAcdr4ciYHqLW4iL7Mh8ZucM?e=unBdNA'}];
 /* Documents list: built from FORMS and SAFE_LINKS so names and links always match. Entry: [name, filter category, type, url, sub-label] */
 (function(){const F=k=>[FORMS[k].n,k==='nm'||k==='si'||k==='rs'?'Safety':'HR',k==='si'?'Template':'Form',FORMS[k].url,FORMS[k].cat];
  docs=[...['sac','svw','sww','ssus','exc','vw','ec','ew','epip','spip','esus','sterm','r30','r60','r90','q','nm','si','rs'].map(F),
- ['Safety Handbook','Safety','Folder',SAFE_LINKS[0].u,'Safety'],['New Hire - Safety Training','Safety','Folder',SAFE_LINKS[2].u,'Safety'],['Forklift Operator Handbook','Safety','Folder',SAFE_LINKS[3].u,'Safety'],['Lockout/Tagout (LOTO) Procedures','Safety','SOP',SAFE_LINKS[4].u,'Safety'],['Near Miss SOP','Safety','SOP',SAFE_LINKS[8].u,'Safety'],['Authorizing Post-Incident Medical Treatment and Drug/Alcohol Testing SOP','Safety','SOP',SAFE_LINKS[9].u,'Safety'],
+ ['Safety Handbook','Safety','Folder',SAFE_LINKS[0].u,'Safety'],['New Hire - Safety Training','Safety','Folder',SAFE_LINKS[2].u,'Safety'],['Forklift Operator Handbook','Safety','Folder',SAFE_LINKS[3].u,'Safety'],['Lockout/Tagout (LOTO) Procedures','Safety','SOP',SAFE_LINKS[4].u,'Safety'],['Near Miss SOP','Safety','SOP',SAFE_LINKS[8].u,'Safety'],
  ['Employee Handbook','HR','Folder',HANDBOOK,'HR'],
  ['No-Call / No-Show Documentation Guide','HR','PDF','','Link coming soon'],['Paint Shop Quality Checklist','Quality','SOP','','Link coming soon']];fd()})();
 /* ===== SOPs & Manuals page. To add a document: add a line to the right section. Items with files: [...] show as a dropdown. ===== */
@@ -1157,8 +1156,7 @@ const SOPS=[
    {n:'Wheel Loaders',u:SOP_BASE+'LOTO%20-%20Wheel%20Loaders/LOTO%20Wheel%20Loaders.docx?web=1'},
    {n:'Rear Discharge Mixer',u:SOP_BASE+'LOTO%20-%20Rear%20Discharge%20Mixer/LOTO%20Rear%20Discharge%20Mixer.docx?web=1'},
    {n:'Front Discharge Mixer',u:SOP_BASE+'LOTO%20-%20Front%20Discharge%20Mixer/LOTO%20-%20Front%20Discharge%20Mixer.docx?web=1'}]},
-  {n:'Near Miss SOP',d:'How near misses are reported and handled',u:'https://ozinga.sharepoint.com/:f:/s/RMSafety-FormsandSOPs/IgAHKxCiHQe5SqvltX31Cd-hAcdr4ciYHqLW4iL7Mh8ZucM?e=unBdNA'},
-  {n:'Authorizing Post-Incident Medical Treatment and Drug/Alcohol Testing',d:'Incident reporting: Verbal Authorization SOP',u:'https://ozinga.sharepoint.com/:f:/s/RMSafety-FormsandSOPs/IgCuqFIYNswuQ6wbZ1FsjMk_Afb_uf8kf1vFuny0C06Pi9w?e=bBpqYd'}]},
+  {n:'Near Miss SOP',d:'How near misses are reported and handled',u:'https://ozinga.sharepoint.com/:f:/s/RMSafety-FormsandSOPs/IgAHKxCiHQe5SqvltX31Cd-hAcdr4ciYHqLW4iL7Mh8ZucM?e=unBdNA'}]},
  {sec:'Truck & Part Manuals',d:'Manuals for trucks and parts',items:[{n:'Truck and Part Manuals',d:'Open the manuals folder',u:'https://ozinga.sharepoint.com/:f:/s/RevitalizeMixersTeam/IgD9O8PMLsxYQpkKoDkDZrJMAedE-ZpPfuKOutauGcuVGjc'}]}];
 let sopQ='';
 function sopOpen(u){window.open(u,'_blank','noopener')}
@@ -1273,7 +1271,7 @@ renderTalks();renderWeekCard();
 const nav=document.querySelector('nav.links');if(!nav)return;
 const cf=cs=>Object.keys(FORMS).filter(k=>cs.includes(FORMS[k].cat)).map(k=>({t:FORMS[k].n,fn:()=>openForm(k)}));
 const op=u=>()=>window.open(u,'_blank','noopener');
-const sl=SAFE_LINKS.filter(l=>l.u&&!/Near Miss SOP|Authorizing|Lockout/.test(l.n)).map(l=>({t:l.n,fn:op(l.u)}));
+const sl=SAFE_LINKS.filter(l=>l.u&&!/Near Miss SOP|Lockout/.test(l.n)).map(l=>({t:l.n,fn:op(l.u)}));
 const sg=SOPS.find(g=>g.sec==='Safety'),cg=SOPS.find(g=>g.sec==='Company SOPs');
 const col=(it)=>({h:it.n,hf:op(it.u),items:(it.files||[]).map(f=>({t:f.n,fn:op(f.u)}))});
 const cats=[...new Set(Object.keys(FORMS).map(k=>FORMS[k].cat))];
