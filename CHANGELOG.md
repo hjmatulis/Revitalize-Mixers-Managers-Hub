@@ -2,11 +2,53 @@
 
 Add a new entry at the top each time you publish. Keep entries short: date, what changed, who did it.
 
+## Dec 4, 2026
+- Top-bar dropdowns simplified: every menu is now one short list (3 to 6 items) instead of long multi-column lists (the Forms menu went from 23 items to 6 form groups that jump to the group on the Forms page). Manager Checklist has no dropdown (it opens directly). Menus are set in the MENUS list near the end of index.html.
+- Phones and narrow windows (820px and under): the scrolling tab strip is replaced by one Menu button. It opens a plain list of sections; tap a section with a chevron to see its quick links, with "Open the ... page" first.
+- SOPs & Manuals: removed the individual SOP files and the LOTO equipment files. Office, Parts, Sales and Shop SOPs (and Safety/LOTO, Near Miss SOP, Manuals) now open their SharePoint folder only, so new SOPs added to a folder show up without editing the hub. Removed the SOP_BASE constant.
+- Forms page: added a jump bar (Shop attendance, Conduct and performance, New-hire check-ins, Reviews and goals, Safety, Drug & alcohol).
+- Home page: order is now tiles, Quick actions, Discipline Center, this week's safety talk, Policies, Documents. On phones the hero is shorter (subtitle and example questions hidden), Quick action descriptions are limited to two lines, and the HR button is a round phone icon so it no longer covers content.
+- Fixed: the top bar did not stay at the top while scrolling (page body was its own scroll area). Fixed two unclosed CSS blocks (Safety Talk print styles) that could cancel styles added after them. Fixed SOP folder cards that stacked their arrow under the text.
+- Discipline Center wording: the menu item and the helper card now read "What discipline process do I use?"; the menu item "Shop attendance forms" now reads "Shop attendance discipline forms" (same heading on the Shop Attendance page).
+- All PIP, Suspension and Termination request forms (shop attendance, shop, and employee discipline) now show "This request goes to HR for review. HR will reach out to you. Follow HR's directions." on the Discipline pages, the Forms page, and at the top of each "How to fill it out" guide. To add the notice to another form, add its key to the HRREQ list in index.html.
+- Browser tab title no longer says "Draft". Footer date set to Dec 4, 2026.
+- Link Tester rebuilt: 87 links (was 105; 18 individual SOP and LOTO file links removed). update_tester.py now works without SOP_BASE.
+
+## Nov 30, 2026
+- Removed the admin note under Safety links and documents. Still to do: add addresses for the SAFE_LINKS items with empty u:'' (Lockout/tagout, PPE hazard assessment, SDS, Emergency routes).
+- Policies: replaced the list with the 52 policies that exist in SharePoint, each with its own link and exact name. Removed policies with no document yet (FMLA, Call-In Procedure, Lifting Techniques, Accidents and Safety Incidents, Drugs & Alcohol Testing, Camera Use on Company Assets). Added new ones and a State Addendums group. Workers' Compensation moved to Safety. Corrective Action link on the Discipline page updated to match.
+- NEW: Guided questions for 30/60/90-day check-ins (links to the three SharePoint question folders). Added a "Guided questions" section and buttons on the Reviews page, a "Guided questions" button on each 30/60/90 card, a home Quick action, and a mention in the Hold the 1:1 steps.
+- Near Miss guide: Location now lists only Hobart, IN and Loris, SC (removed Merrillville).
+- Benefits tile now links to the Benefits Package - Complete folder in SharePoint.
+- NEW: Reasonable Suspicion Drug & Alcohol Checklist (Microsoft Form) with a "How to fill it out" guide built from the form. Placed on the home page Quick actions, the "What to do when" list on the Manager Checklist, the Forms page (new "Drug & alcohol" group), and the Documents list.
+- Removed the "Safety tip of the day" from the home and Safety pages. Home now shows a "This week's safety talk" card (opens the talk).
+- Removed the black and white start-line strip under Discipline Center on the home page.
+- Removed the Refurbish Production Report document and the Production filter.
+- Documents list is now built from the real forms and Safety links, so names and links match (all 18 forms, Safety Handbook, New Hire Safety Training, Forklift Handbook, Employee Handbook). No-Call Guide and Paint Shop Quality Checklist show "Link coming soon". The four unlinked items on the Safety page stay as they are.
+
+## Nov 25, 2026
+- Safety page, "What managers do": added fire watch step (stop all hot work 30 minutes before leaving; example 3:30 shift end, stop at 3:00 pm).
+- Reworded "Ensure proper training before you assign work".
+- Phone step now says personal phones are only authorized for work use; one earbud max in safety-sensitive areas.
+- Added Near Miss form link to the near miss step and Safety Incident form link to the incident step.
+- NEW: Weekly Safety Talks library at the top of the Safety page. 52 talks from the Safety Topics document (this-week banner, category filters, search, full talk sheets with hazards, talking points, questions, action items, print, previous/next week). No tracking of held talks. Data lives in the `TALKS` list in index.html.
+- Manager step "Hold a short safety talk" and the home checklist now point to the library.
+- New home-page tile "Weekly Safety Talks" that jumps to the library.
+- Safety rules at a glance: removed high-visibility gear (PPE); added LOTO bullet to turn tags in to Nate Bennett; removed used drums/tanks bullet (welding); hearing section now just "Follow hearing protection requirements"; phones section: removed locker bullet, added noise-cancelling earphones for chipping/high-noise work, supervisor exception wording updated. Matching manager checklist rows updated.
+- Safety links: removed "Safety training schedule and records".
+- "Safety representative" replaced by "Contact Safety" (revsafety@revitalizemixers.com plus Safety Committee: Hannah Matulis, Nate Bennett, Robert Davidsen, Leo Teneyuque).
+- Fixed the animated truck shrinking as it drove across the page on phones (it now keeps its full size and is slightly larger on mobile).
+- Footer date updated.
+
 ## Nov 24 (home, discipline and safety wording)
 - Home quick actions: "Log an attendance event" is now "Log a shop attendance event". "Start a review or check-in" is now "Start a 30/60/90-day or quarterly review", with a fuller description (which review, who meets, the form, and how to complete it). "Someone reported a concern" is now "Someone reported a concern to me: what do I do?", with a line saying it covers harassment, discrimination, retaliation, and threats.
 - "Not sure which track?" is now "Not sure which discipline process to use?" and explains the two processes (Shop Attendance and Standard Discipline) in plain words. Button reads "Find my process". Discipline Center intro, "Which discipline process?" helper tag, and "Choose the discipline process" heading reworded to match.
 - Track A is labeled SHOP ONLY (home card, Discipline Center card, and the Shop Attendance page). Track B is labeled ALL EMPLOYEES.
 - Safety page: new note at the top. Questions go to revsafety@revitalizemixers.com, and someone from the Safety Committee will reach out.
+- Home page: an animated concrete mixer truck (Revitalize name on the drum) now drives along a road in the top banner, under the search bar. It stops moving for people who have reduced motion turned on.
+- Home page Discipline Center redesigned as a track: the "Not sure which discipline process to use?" tile sits on top, a checkered start line below it, and the Shop Attendance (Track A) and Standard Discipline (Track B) tiles beneath as two lanes.
+- Discipline Center page: "Before you submit" is now two separate checklists, one for Shop Attendance (points) and one for Standard Discipline, each with its own progress count.
+- Home tiles renamed: "Manuals" is now "Truck and Part Manuals" and "SOPs" is now "Company SOPs" (links unchanged).
 - Footer "Last updated" changed to Nov 24, 2026.
 
 ## Nov 24 (documentation and backups)
@@ -128,3 +170,15 @@ Add a new entry at the top each time you publish. Keep entries short: date, what
 ## Nov 23 – Safety tip of the day
 - New "Safety tip of the day" card on Home and at the top of the Safety page. One tip per day (rotates by date), "Another tip" button shows the next one.
 - To edit: change the `SAFETY_TIPS` list near the bottom of index.html (format `['Topic','Tip text']`).
+
+## Dec 2
+- New SOPs & Manuals page (home tile + nav) with search; replaces the separate Company SOPs and Truck and Part Manuals tiles
+- Safety section: LOTO Procedures (dropdown to Wheel Loaders, Rear Discharge Mixer, Front Discharge Mixer), Near Miss SOP, Post-Incident Medical Treatment and Drug/Alcohol Testing SOP
+- LOTO link added to Safety page; three SOPs added to Documents list
+- SOPs & Manuals: Company SOPs now broken out into Office, Parts, Sales and Shop SOPs folders (plus All Company SOPs); Manuals link updated
+- SOPs & Manuals: Office, Parts, Sales and Shop SOPs now have dropdowns listing each SOP so managers can open them directly
+- Top navigation: every tab now has a dropdown menu (hover on desktop, tap on phone) listing what is on that page: checklist items, discipline tools and forms, safety documents and SOPs, review forms and guided questions, report options, policy categories, all SOP files, and all forms
+- Menus and SOP cards tuned for iPad and phones (Teams mobile): larger tap targets, single-column menu on small screens, tap-outside to close, menu no longer closes on browser bar resize
+- Top bar: all tabs fit on typical computer screens; when they do not (narrow window or SharePoint embed) arrow buttons appear and the mouse wheel scrolls the tabs sideways
+- Top bar arrows now also show in narrow windows (Teams/SharePoint) whenever a mouse is used
+- Removed the Authorizing Post-Incident Medical Treatment and Drug/Alcohol Testing SOP from the SOPs page, Safety links, menus and Documents list
