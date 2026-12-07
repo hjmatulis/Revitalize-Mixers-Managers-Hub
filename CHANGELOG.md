@@ -2,6 +2,9 @@
 
 Add a new entry at the top each time you publish. Keep entries short: date, what changed, who did it.
 
+## Dec 7, 2026
+- Privacy: removed the Google Fonts link. The Hub no longer contacts Google (or any outside server) when it loads, so visitors' IP addresses are not sent to a third party. It sets no cookies, uses no browser storage and has no analytics. Headings and text now use the fonts already on the device (Bahnschrift and Segoe UI on Windows, the phone's own font on iPhone and Android). To bring the exact brand fonts back without an outside call, embed Rajdhani and Inter in index.html.
+
 ## Dec 4, 2026
 - Top-bar dropdowns simplified: every menu is now one short list (3 to 6 items) instead of long multi-column lists (the Forms menu went from 23 items to 6 form groups that jump to the group on the Forms page). Manager Checklist has no dropdown (it opens directly). Menus are set in the MENUS list near the end of index.html.
 - Phones and narrow windows (820px and under): the scrolling tab strip is replaced by one Menu button. It opens a plain list of sections; tap a section with a chevron to see its quick links, with "Open the ... page" first.
