@@ -2,7 +2,46 @@
 
 Add a new entry at the top each time you publish. Keep entries short: date, what changed, who did it.
 
+## Dec 8, 2026 (Report a Concern)
+- Report a Concern page redesigned so the situation and the contact always match. The old layout had a question box on the left and a separate "Who to contact" panel on the right that always listed HR first, which clashed with the "concern involves HR or leadership" answer. Now there are three situation cards, each showing who to go to (HR: Hannah Matulis; Jeff Bonnema, President; Call 911, then HR). Below them, one card repeats "Your situation" at the top, then names the person to report to, with Call and Email buttons. The separate contact panel is gone; the "If HR does not respond, go to Jeff" line and "Anyone can report to any supervisor or manager, to HR, or to Jeff Bonnema" now sit in that card.
+- The Report a Concern menu items and the home quick action still jump straight to the matching situation.
+- Link count unchanged at 86.
+
+## Dec 8, 2026 (confirm notes)
+- Removed the two remaining "Safety to confirm" notes: the one in the "What counts as a safety incident" text on the Safety page, and the one on the Weekly Safety Talk about road tests. No "Safety to confirm" notes are left in the Hub.
+
+## Dec 8, 2026 (Safety page)
+- Safety page, What managers do: removed the "Suggested routine. Safety to confirm" note.
+- Safety rules at a glance: the Lockout/tagout (LOTO) dropdown now ends with an "Open the LOTO procedures" button (same folder as the LOTO link in Safety links). The lifts, forklifts, cranes, and rigging dropdown now ends with an "Open the Forklift Operator Handbook" button. No separate lifts, crane or rigging procedure link has been provided yet.
+- Link count unchanged at 86 (these buttons reuse existing links).
+
+## Dec 8, 2026 (later)
+- Removed everything about excusing an absence, because HR wants all attendance tracked in Paycom only: the Shop Attendance - Excused Absence Microsoft Form and its how-to guide, the "Excuse an absence" quick action on the home page, the "If you excuse an absence" section on the Shop Attendance page, the "You excuse an absence" row on the Manager Checklist, and its entry in the Documents list, search, menus and Forms page. The Paycom lines (enter attendance in Paycom the same day) stay.
+- SOPs & Manuals: confirmed every SOP card links to a SharePoint folder (Office, Parts, Sales, Shop, All Company SOPs, LOTO, Near Miss, Truck and Part Manuals). No individual SOP file links and no dropdowns, so nobody has to edit the Hub when an SOP is added to a folder. Updated the note in the code to say so.
+- Link Tester rebuilt: 86 links (the Excused Absence form link is gone).
+
+## Dec 8, 2026
+- Merged into this Ready to Upload version (which already had the phone Menu button, privacy change with no Google Fonts, HR request notes and the shorter home search). All changes below were added on top of it. Footer date set to Dec 8, 2026. The home search now has three buttons that go straight to what they say (replacing the earlier two-question edit).
+- Link Tester rebuilt from this version: 87 links (it was 105). The 18 fewer are the individual SOP file links (15 Company SOPs files and 3 LOTO files), which this version no longer lists; the department folder links remain.
+- Reasonable Suspicion Drug & Alcohol Checklist guide: removed the note saying questions 19 and 20 are worded oddly. The Standing line (15-20) now lists "unable to stand" (19) and "staggering" (20), matching the corrected form.
+- Home page: the three buttons under the search box now go straight to what they say. "I need to document an attendance issue" opens Shop Attendance. "How do I fill out a warning form?" opens the Discipline Center. "Where is the safety incident form?" shows only two results: the Safety Incident Report template and its how-to guide. The two old buttons (no-call/no-show and when a written warning applies) are removed.
+- Manager Checklist: removed "All managers". The page now opens on the Shop checklist, with two buttons: "I manage Shop" and "I manage Office". Each shows only its own rows plus the rows both groups share, with a heading saying which list is showing. Removed the Shop only / Office only tags (no longer needed). Day 60 and Day 90 check-ins now have a Shop version (pull attendance points from Paycom first; attendance probation ends at day 90) and an Office version (no points). Added an Office row "An attendance issue (office employee)" pointing to Employee Discipline or HR.
+- Discipline Center page redesigned for easier use. New order: a four-step strip (Get the facts, Pick the process, Fill out the form, Meet then submit); "Choose the process" with two large cards (Shop Attendance, Standard Discipline) that list what each covers; a "Call HR first if..." panel beside them with Hannah's contact details; "Before you submit" now shows one checklist at a time (switch between Shop Attendance and Standard Discipline); "Common mistakes" shown as four cards instead of a dropdown. The "Not sure which one?" question is kept, tucked under the cards. Removed the duplicate process cards and the long intro.
+- Common mistakes: "Skipping a step on the ladder" now reads "Skipping a step without talking to HR" and says to talk to HR first because skipping a step on your own is not within a manager's authority and can put the company at unnecessary risk. Removed the placeholder note. "Call HR first" panel also lists skipping a step.
+- Checklists before forms: the "Before you submit" checklists now sit directly above the Microsoft Forms on the Shop Attendance and Standard Discipline pages, as "Step 1 · Check this first" then "Step 2 · Open the form that matches". Each is labeled "Guide only" with a note that nothing is saved or sent, and has a "Done? Go to the forms" button. Bigger tap targets and full-width buttons on phones. The Discipline Center page now has a "Before you open a form" section with two buttons that jump straight to each checklist (replaces the switch between checklists).
+- Full audit and optimization (tested in a real browser at phone, iPad, desktop and inside an iframe like the SharePoint embed; 265 buttons clicked with no script errors):
+  - FIXED a hidden style bug: an unclosed style block (from the Weekly Safety Talks styles) was swallowing the CSS that came after it, so the new Discipline Center layout and other late styles did not apply on desktop. All style blocks are now closed.
+  - Top bar on narrow windows and Teams: the scroll arrows now sit beside the tabs instead of on separate rows. Tabs are now 44px tall for easier tapping, and the logo link no longer covers the whole row.
+  - Phones: all text boxes are 16px so iPhones and iPads no longer zoom in when you tap them; the floating HR call button is now a small round icon so it covers less; Discipline step strip shows as a 2 by 2 grid.
+  - Form buttons said "Submit online", which clashed with the rule not to submit until the employee acknowledges. They now say "Open the form".
+  - Shop Attendance steps: replaced the "[X] working day(s)" placeholder with "Before the meeting".
+  - Page title no longer says "Draft".
+  - Smaller file: logos resized (about 105 KB to 28 KB); file went from 364 KB to 295 KB.
+  - Discipline cards line up their buttons at the bottom.
+  - Still open (needs HR answers): Excused Absence guide still shows "Within [X] day", "HR to confirm who may excuse and which reasons qualify" and "add the exact Paycom menu path".
+
 ## Dec 7, 2026
+- Home search: removed the example questions "How do I document a no-call/no-show?" and "When does a written warning apply?". The "Where is the safety incident form?" example stays. Footer date set to Dec 7, 2026.
 - Privacy: removed the Google Fonts link. The Hub no longer contacts Google (or any outside server) when it loads, so visitors' IP addresses are not sent to a third party. It sets no cookies, uses no browser storage and has no analytics. Headings and text now use the fonts already on the device (Bahnschrift and Segoe UI on Windows, the phone's own font on iPhone and Android). To bring the exact brand fonts back without an outside call, embed Rajdhani and Inter in index.html.
 
 ## Dec 4, 2026
