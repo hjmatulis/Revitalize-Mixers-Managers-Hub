@@ -8,6 +8,7 @@ Add a new entry at the top each time you publish. Keep entries short: date, what
 - Added a Skip to content link, and pop-up guides now return focus to the button that opened them.
 - Google Fonts link stays removed: the Hub contacts no outside server.
 - Client report written (Manager Resource Hub: Security, Quality and Compliance Review). Link count unchanged at 86.
+- Note: an attempt to tighten the security policy with script hashes broke every button (inline onclick handlers are blocked by hashes). It was reverted. The Hub keeps the policy with 'unsafe-inline' because the page is one file with inline handlers.
 
 ## Dec 8, 2026 (Report a Concern)
 - Report a Concern page redesigned so the situation and the contact always match. The old layout had a question box on the left and a separate "Who to contact" panel on the right that always listed HR first, which clashed with the "concern involves HR or leadership" answer. Now there are three situation cards, each showing who to go to (HR: Hannah Matulis; Jeff Bonnema, President; Call 911, then HR). Below them, one card repeats "Your situation" at the top, then names the person to report to, with Call and Email buttons. The separate contact panel is gone; the "If HR does not respond, go to Jeff" line and "Anyone can report to any supervisor or manager, to HR, or to Jeff Bonnema" now sit in that card.
