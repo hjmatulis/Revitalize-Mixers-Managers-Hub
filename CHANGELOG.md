@@ -2,6 +2,9 @@
 
 Add a new entry at the top each time you publish. Keep entries short: date, what changed, who did it.
 
+## Dec 10, 2026 (home pyramid)
+- Home Quick actions: "Which Process?" is now on top, with Log Shop Attendance and Standard Discipline centered beneath it in a pyramid.
+
 ## Dec 10, 2026 (polish and audit)
 - Presentation only, no content changed: anchor jumps now clear the sticky header, gold text selection color, tabular numbers in tables and counters, cleaner link underlines.
 - The floating HR button is now a compact round button on laptop and desktop screens (it was covering buttons on the right). It opens to show the name and number on hover or keyboard focus. Phones and tablets keep the same buttons as before.
