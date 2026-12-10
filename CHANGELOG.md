@@ -2,6 +2,37 @@
 
 Add a new entry at the top each time you publish. Keep entries short: date, what changed, who did it.
 
+## Dec 10, 2026 (search: SOPs)
+- Search now lists each SOP and manual folder by name (Office, Parts, Sales, Shop, All Company, Safety Incident Reporting, Near Miss, Lockout/Tagout, Truck and Part Manuals), labeled SOP or Manual with its section. Typing RMIS shows the same list.
+
+## Dec 10, 2026 (search bar optimization)
+- Search rewritten: matches whole words and word starts (typing "disc" finds Discipline), needs every word you typed to match, and ranks pages first, then forms, then policies and links.
+- Every form result opens the Microsoft Form (or Template) directly and has a small "How to" button beside it for the pop-out guide.
+- Added results for the HR Employee Handbook, Safety Handbook, Corrective Action and Discipline policy, Paycom, IT Helpdesk, Manager Hub Help, Benefits, and the weekly safety talks. Added the Policies and Forms pages. RMIS still opens the SOPs page.
+- Fixed false matches (for example "near miss" no longer finds RMIS). Up to 10 results.
+
+## Dec 10, 2026 (manager checklist)
+- Manager Checklist: "Keep attendance current in Paycom" now has an Open Paycom button (set PAYCOM_URL in the file when the link is known; also used by the Paycom tile). Day 30, 60, 90, quarterly, and annual goal rows now have two buttons: Open the form, and How to fill it out. "Walk your area" has no button. "Hold a short safety talk" opens this week's talk.
+
+## Dec 10, 2026 (policies page)
+- Removed the three suggestion buttons under the home search box.
+- Policies is now its own page (the nav button and menu open it instead of scrolling the home page). The Policies & Procedures section moved off the home page.
+- Removed "Browse policies by category" from the Policies menu.
+
+## Dec 10, 2026 (home page quick actions)
+- Home page: the Quick actions header now holds one set of small tiles grouped by subject (Manager tools, Discipline and attendance, Reviews and check-ins, Concerns, Safety, Payroll HR and IT). The old Quick actions blocks and the separate tile row were removed. Two columns on desktop, 3 across on phones.
+
+## Dec 10, 2026 (pending changes round)
+- Home: new Standard Discipline quick action; HR Handbook tile; Manager Hub Help email tile (RMHumanResources@revitalizemixers.com); the New Hire Safety Training tile is now "Fill Out a Safety Incident Report" (opens the how-to). "Open full Forms Library" now opens the Forms page.
+- "Documents & Forms" is now "Fillable Forms and Templates": forms and templates only (no SOPs or folders). Buttons say "Microsoft Form" or "Template". Search results match and show each type.
+- Search: typing RMIS finds the SOPs & Manuals page. Safety folder links are no longer in search.
+- Discipline Center menu has 3 items; the "What is the issue?" helper moved under the 4-step bar.
+- Shop Attendance (Track A): new rule box, Procedure header, 5 steps with checkboxes (Check Paycom, Protected exceptions, Assign points, Pick the form, Hold the meeting), points table/calculator, thresholds and protected list in drop-downs, forms grid centered, Document it right edited.
+- Manager Checklist: no button on "Walk your area", safety talk opens this week's talk, near miss/incident jumps to those blocks.
+- Safety: Near Miss in the menu opens the how-to; new Witness Statement form, how-to, and Safety page card; near miss time field now says include AM or PM. Removed the "last updated Aug 25, 2026" text (link kept).
+- SOPs page: Safety Incident Reporting SOP added; Company SOPs rows centered.
+- Not done yet (need answers or links): Paycom link, Annual Goal Setting links and how-to, quarterly check-in and 30/60/90 rewording, removing 3 quick links, policy link fix, threshold numbers.
+
 ## Dec 8, 2026 (security and accessibility review)
 - Added a browser security policy (CSP) that blocks outside scripts, images, frames, forms and connections.
 - Removed code that built and ran code from text (new Function).
