@@ -2,6 +2,19 @@
 
 Add a new entry at the top each time you publish. Keep entries short: date, what changed, who did it.
 
+## Dec 10, 2026 (polish and audit)
+- Presentation only, no content changed: anchor jumps now clear the sticky header, gold text selection color, tabular numbers in tables and counters, cleaner link underlines.
+- The floating HR button is now a compact round button on laptop and desktop screens (it was covering buttons on the right). It opens to show the name and number on hover or keyboard focus. Phones and tablets keep the same buttons as before.
+- Audit: no horizontal scroll or console errors on any page at 320, 390, 820 and 1280 wide; no duplicate ids; every image has alt text; each page has one main heading.
+
+## Dec 10, 2026 (SDS and emergency links)
+- Safety page: "Emergency routes and assembly points" now links to the SharePoint folder and says Loris, South Carolina and Hobart, Indiana.
+- Safety page and search: "Safety data sheets (SDS)" opens a how-to pop-out with 3 screenshots and a button to Ozinga's SDS Search website (ozinga.kha.com). Steps: SDS Search tab, Binders to look in, type Revitalize Mixers. File size is now about 380 KB because of the screenshots.
+
+## Dec 10, 2026 (home strip, checklist)
+- Home: the "This week's safety talk" strip moved up under the truck at the top (also shows on phones).
+- Manager Checklist: the "under the influence" row now has How to and Microsoft Form buttons. Removed the office attendance row, and the attendance sentences from the office Day 60 and Day 90 rows.
+
 ## Dec 10, 2026 (search: SOPs)
 - Search now lists each SOP and manual folder by name (Office, Parts, Sales, Shop, All Company, Safety Incident Reporting, Near Miss, Lockout/Tagout, Truck and Part Manuals), labeled SOP or Manual with its section. Typing RMIS shows the same list.
 
