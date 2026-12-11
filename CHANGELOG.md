@@ -2,17 +2,39 @@
 
 Add a new entry at the top each time you publish. Keep entries short: date, what changed, who did it.
 
-## Dec 10, 2026 (home pyramid)
-- Home Quick actions: "Which Process?" is now on top, with Log Shop Attendance and Standard Discipline centered beneath it in a pyramid.
+## Dec 11, 2026 (Annual goals form link)
+- Annual Goal Setting: the Microsoft Form button now opens the Direct Report Annual Goal Setting form.
 
-## Dec 10, 2026 (polish and audit)
-- Presentation only, no content changed: anchor jumps now clear the sticky header, gold text selection color, tabular numbers in tables and counters, cleaner link underlines.
-- The floating HR button is now a compact round button on laptop and desktop screens (it was covering buttons on the right). It opens to show the name and number on hover or keyboard focus. Phones and tablets keep the same buttons as before.
-- Audit: no horizontal scroll or console errors on any page at 320, 390, 820 and 1280 wide; no duplicate ids; every image has alt text; each page has one main heading.
+## Dec 11, 2026 (Annual goals printable copy)
+- Annual Goal Setting: the Printable copy button now opens the Annual-Goal-Setting-Form.docx in the HR Library (05 - Employee Performance Management). The Microsoft Form link is still blank.
 
-## Dec 10, 2026 (SDS and emergency links)
-- Safety page: "Emergency routes and assembly points" now links to the SharePoint folder and says Loris, South Carolina and Hobart, Indiana.
-- Safety page and search: "Safety data sheets (SDS)" opens a how-to pop-out with 3 screenshots and a button to Ozinga's SDS Search website (ozinga.kha.com). Steps: SDS Search tab, Binders to look in, type Revitalize Mixers. File size is now about 380 KB because of the screenshots.
+## Dec 11, 2026 (quarterly and annual goals wording)
+- Reviews page, Quarterly and Annual Goal Setting: Who meets is now each employee and their direct manager or supervisor.
+- Annual Goal Setting: employees with a computer and company email use the Microsoft Form. Employees without a company email get a printed copy from their manager, fill it out on paper, and the manager turns it in to HR. HR saves everything in the employee's performance file for the quarterly check-ins. Quarterly submit step also says HR saves it in the performance file.
+
+## Dec 11, 2026 (Reviews page redo)
+- Reviews page reorganized in the order things happen. Start here box with jump buttons (Day 30, Day 60, Day 90, Quarterly, Annual goals). Then First 90 days (with the after-you-submit and shop/office notes), then Every employee.
+- Each review is one card: when, who meets, who fills out the form, the form buttons (including guided questions), and its own Step by step drop-down. The separate guided questions section and the long step-by-step list at the bottom are gone. No content or links were removed.
+- Reviews menu now lists Day 30, Day 60, Day 90, Quarterly, and Annual goal setting, and each jumps to that review.
+
+## Dec 11, 2026 (new-hire check-in process)
+- Reviews page and the 30, 60, and 90-day How to guides: added what happens after submit. HR files the form in the employee's performance folder and sends it out. 30-day: the manager reviews it with the employee's supervisor, then forwards it to the employee. 60 and 90-day: the supervisor forwards it to the employee, and may meet with the manager if wanted. The employee can reply by email and HR files the reply.
+- New box on the Reviews page summarizing this. The "Before you press Submit" box now says to finish the conversation first.
+
+## Dec 11, 2026 (Discipline Center wording)
+- Discipline Center step 4 (the step bar and the Step 4 box): PIP, suspension, and termination requests are now called the exception. Submit right away, HR reaches out, and do not tell the employee.
+
+## Dec 11, 2026 (Quick actions design)
+- Home Quick actions restyled. Each group is now a white panel with a gold-marked heading. Buttons are compact rows with the icon on the left, the label, and a gold arrow. One column on phones, two on desktop. No wording, links, or order changed.
+
+## Dec 11, 2026 (home tile rows)
+- Home Quick actions: Discipline and attendance tiles are now a normal left-aligned row (Which Process?, Log Shop Attendance, Standard Discipline). The centered pyramid layout is removed.
+
+## Dec 11, 2026 (Discipline Center redo)
+- Discipline Center page redone as 4 clear steps. The 1, 2, 3, 4 bar now has links that jump to each step, with plain wording.
+- Step 1 Get the facts. Step 2 Pick the process (the one-question helper is open by default). Step 3 Run the checklist, then fill out the form (moved up from the bottom). Step 4 Meet, then submit. Common mistakes stays at the bottom.
+- Shop Attendance card and button now say Shop Attendance Discipline.
+- Home Which Process? tile, the Find my process button, and the Discipline menu item now go straight to Step 2, Pick the process.
 
 ## Dec 10, 2026 (home strip, checklist)
 - Home: the "This week's safety talk" strip moved up under the truck at the top (also shows on phones).
