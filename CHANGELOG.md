@@ -2,6 +2,17 @@
 
 Add a new entry at the top each time you publish. Keep entries short: date, what changed, who did it.
 
+## Dec 11, 2026 (HR contact)
+- Start Here: the HR contact is now Hannah Matulis (phone and email). Removed the RM Human Resources mailbox from the Who to contact card and the FAQ. The Manager Hub Help tile on Home still uses that mailbox.
+
+## Dec 11, 2026 (Start Here menu tab)
+- Added a Start Here tab right after Home in the top menu (and the phone Menu) with a drop-down: Your first week, Common questions, Glossary, Who to contact. Each jumps to that section.
+
+## Dec 11, 2026 (Start Here, FAQ, glossary, contacts, hurt card)
+- New Start Here page: first-week guide, common questions (FAQ), glossary, and who to contact by role (HR, Safety, IT Helpdesk, Payroll). It uses no names or dates beyond what is already in the Hub, so it needs no regular updates.
+- Home Quick actions: new Help and guides group (Start Here, Common Questions, Glossary, Who to Contact). The search box finds all four.
+- Safety page: new Someone is hurt right now card at the top. Steps are taken from the Safety Incident Reporting SOP. HR to review the wording.
+
 ## Dec 11, 2026 (Annual goals form link)
 - Annual Goal Setting: the Microsoft Form button now opens the Direct Report Annual Goal Setting form.
 
