@@ -2,6 +2,37 @@
 
 Add a new entry at the top each time you publish. Keep entries short: date, what changed, who did it.
 
+## Dec 14, 2026 (hero photos)
+- Home hero now has a slow crossfading slideshow of four Revitalize Mixers shop photos behind the title, with a dark overlay so the text stays easy to read. The photos are built into index.html (about 270 KB added). The slideshow stays still for reduced-motion settings and does not print.
+
+## Dec 14, 2026 (more polish, round 2)
+- Home hero: larger headline that rises in on load, a soft gold glow that follows the mouse, and a slight parallax on the striped background as you scroll.
+- Quick actions: the icon on a row flips to gold and tilts on hover. Panels lift with a deeper shadow.
+- Gold buttons and the search button gently follow the mouse (desktop only).
+- No content or CSP changes. Everything turns off for reduced-motion settings, and touch devices skip the mouse effects.
+
+## Dec 14, 2026 (Library tab, footer, polish)
+- Policies, SOPs & Manuals, and Forms are now one top tab called Library, with a drop-down (Policies, Search policies, Current Handbook, SOPs & Manuals, Forms). Library stays highlighted on all three pages. The tab row now fits without sideways scrolling at 1,180 px and wider.
+- Removed the Last updated date from the footer.
+- Polish only, no content changes: gold scroll-progress line, header shadow after scrolling, cards and sections fade in as you scroll, soft gold glow that follows the mouse on cards (desktop), shine on gold buttons. All of it is off for reduced-motion settings and printing.
+
+## Dec 14, 2026 (wording cleanup, glossary links, footer)
+- Removed the Track A and Track B wording on the Discipline Center, Shop Attendance, Standard Discipline, the question helper, and search. Pages now say Shop Attendance Discipline and Standard Discipline.
+- One name for the chooser: Pick the Process (Home tile, Home button, Discipline menu item, Step 2).
+- The first mention of PIP, SDS, SOP, and protected leave on each page now links to the Glossary. Added SDS and SOP to the Glossary.
+- Footer date updated to Dec 14, 2026. Removed the Last updated Aug 25, 2026 note on the Safety Handbook card.
+
+## Dec 14, 2026 (attendance thresholds and Hub Help email)
+- Shop Attendance, step 3: the threshold sentence now matches the Shop Attendance policy. 6 or 9 points (new hires: 1 or 3) need HR review and approval of the written or final written warning. Termination is at 12 points (new hires: 6), decided with HR and the President.
+- Manager Hub Help tile now emails Hannah Matulis instead of the RM Human Resources mailbox.
+
+## Dec 14, 2026 (handbook, benefits, and check-in question links)
+- HR Handbook, Benefits, and the 30, 60, and 90-day guided question links replaced with People with existing access links. The Corrective Action and Discipline policy link used on the Standard Discipline page and in search now uses the same new link as the Policies page.
+
+## Dec 14, 2026 (policy links)
+- Policies page: all 52 policy links replaced with new links set to People with existing access. The old sharing links must still be deleted in SharePoint (Manage access, Links).
+- Reasonable Accommodations now has its new link too. All 52 policies on the Hub have new links. Credit Card Policy and State Addendum - How to Use were not added.
+
 ## Dec 11, 2026 (HR contact)
 - Start Here: the HR contact is now Hannah Matulis (phone and email). Removed the RM Human Resources mailbox from the Who to contact card and the FAQ. The Manager Hub Help tile on Home still uses that mailbox.
 
