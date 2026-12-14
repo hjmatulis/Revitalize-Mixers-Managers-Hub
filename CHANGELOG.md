@@ -2,6 +2,14 @@
 
 Add a new entry at the top each time you publish. Keep entries short: date, what changed, who did it.
 
+## Dec 14, 2026 (Shop Attendance Termination Request)
+- Linked the Shop Attendance - Termination Request Microsoft Form and wrote its step-by-step guide from the form's 18 questions (replaces "Instructions coming soon").
+
+## Dec 14, 2026 (fonts and motion)
+- Added built-in fonts: Fraunces (headings) and Inter (body text), both free and licensed for commercial use. They are stored inside index.html, so every device now shows the same look. About 85 KB added.
+- Security rule (CSP) change, approved by Anne: added `font-src data:` so the built-in fonts can load. Nothing else in the CSP changed. It still blocks all outside websites, and `'unsafe-inline'` stays.
+- Home hero motion: slow gold sparks float upward, and a gold shine sweeps across "Resource Hub" in the title. Both stop for reduced-motion settings and do not print.
+
 ## Dec 14, 2026 (hero photos)
 - Home hero now has a slow crossfading slideshow of four Revitalize Mixers shop photos behind the title, with a dark overlay so the text stays easy to read. The photos are built into index.html (about 270 KB added). The slideshow stays still for reduced-motion settings and does not print.
 
