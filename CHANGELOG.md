@@ -2,6 +2,13 @@
 
 Add a new entry at the top each time you publish. Keep entries short: date, what changed, who did it.
 
+## Dec 15, 2026
+- Pending items 44-72 applied. Search: forms no longer match on the "who" text, so "attendance" no longer lists the Employee Discipline Verbal Warning. Quick actions reordered. SDS FAQ answer opens the SDS pop-out. Origami glossary entry removed. "Standard Discipline" renamed "Employee Discipline" everywhere.
+- Employee Discipline page: ladder moved to the top, Procedure heading with checkboxes, "Check this first" card removed. Rule box now says the employee can acknowledge or decline, and both discipline pages use the same text.
+- Safety: "What managers do" removed and folded into the Shop manager's checklist (training, fire watch, near miss follow-up). Jump bar added. Weekly Safety Talks now an expandable list. Witness statement template link added (folder link).
+- Reviews: guided-question buttons added to the 30, 60 and 90-day steps. 60-day "Set goals" removed. Quarterly steps 3, 4, 5 edited and the Submit step removed. Annual goal setting steps 1 and 3 reworded. Printable copy button added to the checklist.
+- FAQ: "I submitted a form by mistake" added. "Search policies" removed from the Library menu. SOPs & Manuals search box removed.
+
 ## Dec 14, 2026 (Shop Attendance Termination Request)
 - Linked the Shop Attendance - Termination Request Microsoft Form and wrote its step-by-step guide from the form's 18 questions (replaces "Instructions coming soon").
 
