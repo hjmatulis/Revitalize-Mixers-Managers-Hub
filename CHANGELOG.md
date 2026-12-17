@@ -2,7 +2,25 @@
 
 Add a new entry at the top each time you publish. Keep entries short: date, what changed, who did it.
 
+## Dec 17, 2026
+- All page and section headings (and pop-out titles) now use Title Case: every word capitalized except short words like and, a, at, of, the, to. Done by a small script at the end of the file so headings added later follow the same rule.
+- Safety page: tightened the spacing between sections.
+- Safety page: added an "Incident Reporting" header above the near miss and incident cards. Removed the "Track 1" and "Track 2" labels.
+- Safety page only: added a "Weekly Safety Talks" header above the talks block. The floating phone button becomes an envelope that emails revsafety@revitalizemixers.com on this page (it is the HR phone button on every other page). Removed the "Questions about safety?" box.
+- Safety page: tile labels capitalized (except "and"). The "Someone is hurt right now" box now has a white background with a red heading.
+- Safety page navigation changed to the original small square icon tiles, side by side in one row (3 across on phones), centered.
+- Safety page "On this page" navigation now uses the small side-by-side icon tiles from the Home page. A partly filled last row is centered.
+- Employee Discipline steps: "Check history and policy" now points to the employee performance folder. "Fill out the form" says PIP, suspension, and termination requests are submitted right away, and to do one form at a time. The agree/disagree step (and FAQ) now says a disagreement does not cancel the warning and is saved in the file.
+- Safety page redesign: one "On this page" navigation card (replaces the jump buttons), Weekly Safety Talks block made much smaller, and the "What counts as" sections now open with "See the examples".
+- Employee acknowledgement wording changed everywhere to match the forms: the employee chooses "I agree" or "I disagree". Rule boxes, discipline steps, form guides, FAQ and glossary updated. Employees who disagree can give feedback by email after HR sends out the completed form.
+- Employee Termination Request guide: question 7 now says a Yes goes straight to Submit and to HR, then the manager contacts HR.
+- Safety page: the "Jump to" buttons moved to the top of the page.
+- Home: the Help and guides group is centered across the full width.
+- Common Questions: added who can see what a manager submits, missed deadlines, and pay/leave/benefits questions. The mistake answer now says to submit a new form.
+- Annual Goal Setting: the Printable copy buttons now open the Annual Goal Setting Form folder.
+
 ## Dec 15, 2026
+- Employee Discipline - Termination Request: "How to fill it out" guide rewritten to match the real form (14 questions).
 - Employee Discipline - Termination Request: Microsoft Form link added (the Open the form button now works).
 - Pending items 44-72 applied. Search: forms no longer match on the "who" text, so "attendance" no longer lists the Employee Discipline Verbal Warning. Quick actions reordered. SDS FAQ answer opens the SDS pop-out. Origami glossary entry removed. "Standard Discipline" renamed "Employee Discipline" everywhere.
 - Employee Discipline page: ladder moved to the top, Procedure heading with checkboxes, "Check this first" card removed. Rule box now says the employee can acknowledge or decline, and both discipline pages use the same text.
