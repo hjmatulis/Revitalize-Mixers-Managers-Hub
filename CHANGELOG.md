@@ -9,7 +9,7 @@ Add a new entry at the top each time you publish. Keep entries short: date, what
 - **Call HR buttons now expand.** Pressing Call HR shows Hannah Matulis's phone number and a "Call on Teams" button. On a phone or iPad a "Call from this phone" button also shows. This replaces the dead tel: buttons that said calling was not available on computers.
 - Applied to: Report a Concern, Discipline pages, the Safety page, and the floating phone button (it now opens a small card with the number, Call on Teams, and Email HR).
 - Phone numbers shown as text (Start Here contacts, Discipline page) are plain text on computers, with a "Call on Teams" link beside them. They stay tap-to-call on phones.
-- Teams link now uses the Teams app link: msteams:/l/call/0/0?users=hannahmatulis@ozinga.com (her Teams address). The browser may ask "Open Microsoft Teams?" Choose Open. Email links still use hannahmatulis@revitalizemixers.com.
+- Teams link: https://teams.microsoft.com/l/call/0/0?users=hannahmatulis@ozinga.com&withVideo=false (her Teams address, audio call). Email links still use hannahmatulis@revitalizemixers.com.
 
 ## Dec 17, 2026
 - All page and section headings (and pop-out titles) now use Title Case: every word capitalized except short words like and, a, at, of, the, to. Done by a small script at the end of the file so headings added later follow the same rule.
