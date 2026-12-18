@@ -4,11 +4,12 @@ Add a new entry at the top each time you publish. Keep entries short: date, what
 
 ## Dec 18, 2026
 
+- **HR phone button now scrolls with the page** on every page except Safety, where it stays fixed as the Safety email envelope. Hovering shows "Contact Human Resources" and opens the options (Call on Teams, Email HR). On touch screens, tap it to open.
 - **Call 911 is no longer a button.** On Report a Concern it is now a plain red-edged note ("Call 911 from your phone, right away"). It does not light up or press.
 - **Call HR buttons now expand.** Pressing Call HR shows Hannah Matulis's phone number and a "Call on Teams" button. On a phone or iPad a "Call from this phone" button also shows. This replaces the dead tel: buttons that said calling was not available on computers.
 - Applied to: Report a Concern, Discipline pages, the Safety page, and the floating phone button (it now opens a small card with the number, Call on Teams, and Email HR).
 - Phone numbers shown as text (Start Here contacts, Discipline page) are plain text on computers, with a "Call on Teams" link beside them. They stay tap-to-call on phones.
-- Teams link used: https://teams.microsoft.com/l/call/0/0?users=hannahmatulis@revitalizemixers.com (assumes Hannah's Teams sign-in is that email address).
+- Teams link used: https://teams.microsoft.com/l/call/0/0?users=hannahmatulis@ozinga.com (her Teams address, per her Teams profile). Email links still use hannahmatulis@revitalizemixers.com.
 
 ## Dec 17, 2026
 - All page and section headings (and pop-out titles) now use Title Case: every word capitalized except short words like and, a, at, of, the, to. Done by a small script at the end of the file so headings added later follow the same rule.
