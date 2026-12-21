@@ -4,6 +4,7 @@ Add a new entry at the top each time you publish. Keep entries short: date, what
 
 ## Dec 18, 2026
 
+- **Safety drop-down now includes Emergency routes and assembly points** (before AED and first aid maps).
 - **AED and first aid maps added** (Hobart, Indiana). New card in Safety documents, right after Emergency routes and assembly points. Also added to the Safety drop-down menu and to search. The South Carolina map still needs to be added when it is ready (add it as a second link in the SAFE_LINKS list).
 - **Email buttons now open Outlook on the web** (a new message in the work account that is signed in to the browser) instead of the computer's default mail app. Applies to every email link and the Safety envelope. The plain mail link stays underneath as a fallback.
 - **HR phone button now follows you as you scroll** on every page except Safety, including when the Hub is embedded in SharePoint or Teams (it keeps itself at the bottom of the part of the page you can see). On Safety it stays fixed as the Safety email envelope. Hovering shows "Contact Human Resources" and opens the options (Call on Teams, Email HR). On touch screens, tap it to open.
