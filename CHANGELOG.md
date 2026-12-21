@@ -4,6 +4,7 @@ Add a new entry at the top each time you publish. Keep entries short: date, what
 
 ## Dec 18, 2026
 
+- **HR contact button simplified.** The button now only says "Contact Human Resources" (no phone number on it). Hovering opens a card with: "Call (219) 742-9281 from your cell phone." (plain text, not clickable), Call on Teams, and Email HR. The "Call from this phone" button is removed everywhere, and phone numbers shown in the Hub are plain text with no tap-to-call link. Call 911 on Report a Concern is unchanged (plain note).
 - **Safety drop-down now includes Emergency routes and assembly points** (before AED and first aid maps).
 - **AED and first aid maps added** (Hobart, Indiana). New card in Safety documents, right after Emergency routes and assembly points. Also added to the Safety drop-down menu and to search. The South Carolina map still needs to be added when it is ready (add it as a second link in the SAFE_LINKS list).
 - **Email buttons now open Outlook on the web** (a new message in the work account that is signed in to the browser) instead of the computer's default mail app. Applies to every email link and the Safety envelope. The plain mail link stays underneath as a fallback.
