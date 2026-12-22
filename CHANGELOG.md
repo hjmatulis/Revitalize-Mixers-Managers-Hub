@@ -2,6 +2,15 @@
 
 Add a new entry at the top each time you publish. Keep entries short: date, what changed, who did it.
 
+## Dec 22, 2026
+
+- **RM Training Academy links added** (https://ozinga.sharepoint.com/sites/RM-ManagerPortal-RMTrainingAcademy), opening in a new tab:
+  - Home: new "RM Training Academy" section with an Open button, above the Discipline Center.
+  - Home Quick actions: new "RM Training Academy" tile in the Manager tools group.
+  - Start Here drop-down: new "RM Training Academy" item.
+  - Start Here page: new step 2 "Take the RM Training Academy" (the other steps moved to 3 through 7).
+  - Search: searching "training" or "academy" finds it.
+
 ## Dec 18, 2026
 
 - **HR contact button simplified.** The button now only says "Contact Human Resources" (no phone number on it). Hovering opens a card with: "Call (219) 742-9281 from your cell phone." (plain text, not clickable), Call on Teams, and Email HR. The "Call from this phone" button is removed everywhere, and phone numbers shown in the Hub are plain text with no tap-to-call link. Call 911 on Report a Concern is unchanged (plain note).
