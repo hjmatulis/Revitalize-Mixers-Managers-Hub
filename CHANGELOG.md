@@ -2,14 +2,19 @@
 
 Add a new entry at the top each time you publish. Keep entries short: date, what changed, who did it.
 
+## Dec 28, 2026
+
+- **AED and first aid maps link fixed.** It now opens the "AED and First Aid Maps" folder (the old link pointed to a Hobart-only folder that no longer works). The card description now reads "AED and first aid kit locations for each site." The link is used by the Safety card, the Safety drop-down and search.
+
 ## Dec 22, 2026
 
-- **RM Training Academy links added** (https://ozinga.sharepoint.com/sites/RM-ManagerPortal-RMTrainingAcademy), opening in a new tab:
-  - Home: new "RM Training Academy" section with an Open button, above the Discipline Center.
-  - Home Quick actions: new "RM Training Academy" tile in the Manager tools group.
-  - Start Here drop-down: new "RM Training Academy" item.
-  - Start Here page: new step 2 "Take the RM Training Academy" (the other steps moved to 3 through 7).
-  - Search: searching "training" or "academy" finds it.
+- **PIP information box fixed.** On the Employee Discipline page, the PIP information box in the escalation ladder was cut off. It now shows in full on computers, iPads and phones. The ladder heading now says "Escalation Ladder · Employee Discipline" (it said Standard).
+- Checked: no visible "RM Training Academy" text is left. It says "Revitalize Academy" everywhere.
+- **Manager Checklist polish.** Smaller black header so the checklist starts higher. Row buttons are now black with gold text (hover turns gold) instead of all solid gold, so the page is easier to scan. New sticky bar under the top card with jump links (Every shift, Every week, When something happens, For every new hire, Every quarter, Start of each year) and a running "0 of 15" count that stays in view while scrolling. Jump links for sections that do not apply to Shop or Office are hidden. New "Clear checks" button next to Print this list. Print is unchanged (the new bar does not print).
+- **Academy videos:** a `VIDEOS` setting near the top of the script holds the video links. When the Checklist video link is added, a "Watch the video" button shows on the Manager Checklist. It stays hidden until a link is set.
+- **Revitalize Academy is now its own tab** in the top bar (last tab, after Library). It opens https://ozinga.sharepoint.com/sites/RM-ManagerPortal-RMTrainingAcademy in a new tab. Fits on one line at 1280 px and wider; on narrower screens the bar scrolls sideways like it already did.
+- Removed the Academy from the Start Here drop-down and from the Start Here page (steps are back to 1 through 6).
+- Renamed everywhere to "Revitalize Academy": the Home section and button, the Quick actions tile (Manager tools group), and search (searching "academy", "training" or "learn" finds it).
 
 ## Dec 18, 2026
 

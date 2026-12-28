@@ -935,6 +935,36 @@ html{scroll-padding-top:92px;scrollbar-width:thin;scrollbar-color:#c9c3b6 transp
 
 .hrc-p .n{white-space:normal;flex-basis:100%;font:600 14px/1.4 var(--fb);margin:0}
 .hrpop .n{font:600 14px/1.4 var(--fb)}
+
+/* Manager Checklist polish */
+#chk .dhero{padding:30px 0 78px}
+#chk .dhero h1{font-size:clamp(30px,4.2vw,46px);margin-top:8px}
+#chk .dhero p{margin-top:8px;font-size:16px}
+#chk .chk-row .btn.pri{background:var(--black);color:var(--gold);box-shadow:none;border:1.5px solid var(--black)}
+#chk .chk-row .btn.pri:hover{background:var(--gold);color:var(--black);border-color:var(--gold)}
+#chk .chk-row .btn.sec{background:#fff}
+.chk-jump{position:sticky;top:var(--hh,74px);z-index:15;display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:8px 10px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 24px -18px rgba(0,0,0,.5)}
+.chk-jump .cj-in{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.chk-jump .cj-in::-webkit-scrollbar{display:none}
+.chk-jump a{flex:none;font:600 13px/1 var(--fb);color:var(--slate);text-decoration:none;padding:8px 12px;border-radius:999px;background:var(--paper);white-space:nowrap}
+.chk-jump a:hover{background:var(--gold-t);color:var(--black)}
+.chk-jump a[hidden]{display:none}
+.chk-jump .cj-p{flex:none;font:700 12px var(--fb);color:var(--black);background:var(--gold-t);border-radius:999px;padding:7px 12px;white-space:nowrap}
+.chk-grp{scroll-margin-top:150px}
+@media print{.chk-jump{display:none!important}}
+@media(max-width:600px){.chk-jump{gap:8px;padding:6px 8px}.chk-jump .cj-p{padding:6px 9px}#chk .dhero{padding:24px 0 70px}}
+
+/* Escalation ladder: the arrow shape is drawn by a background layer so the PIP tooltip is not clipped */
+.rung,.rung:first-child{clip-path:none!important;background:none!important;isolation:isolate;overflow:visible}
+.rung:before{content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%,18px 50%)}
+.rung:first-child:before{clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%);border-radius:14px 0 0 14px}
+.rung:nth-child(1):before{background:linear-gradient(135deg,#4a453e,#3a3631)}
+.rung:nth-child(2):before{background:linear-gradient(135deg,#34302b,#26231f)}
+.rung:nth-child(3):before{background:linear-gradient(135deg,#1d1b18,#111)}
+.rung:nth-child(4):before{background:linear-gradient(135deg,#8a221c,#651410)}
+.rung:hover{z-index:5}
+.rung .tip:after{left:auto;right:-8px}
+@media(max-width:1000px){.rung:before,.rung:first-child:before{clip-path:none;border-radius:14px}.rung .tip:after{left:0;right:auto}}
 </style>
 </head>
 <body>
@@ -950,6 +980,7 @@ html{scroll-padding-top:92px;scrollbar-width:thin;scrollbar-color:#c9c3b6 transp
   <button data-v="rev" onclick="show('rev')">Reviews</button>
   <button data-v="rep" onclick="show('rep')">Report a Concern</button>
   <button data-v="library" onclick="show('policies')">Library</button>
+  <button data-v="acad" onclick="window.open(ACADEMY,'_blank','noopener')">Revitalize Academy</button>
  </nav></div></header>
 
 <!-- ============ HOME ============ -->
@@ -996,8 +1027,8 @@ html{scroll-padding-top:92px;scrollbar-width:thin;scrollbar-color:#c9c3b6 transp
 <div class="wrap">
  <section class="blk qa-blk qhome"><div class="sh"><h2>Quick actions</h2></div>
   <div id="tiles" aria-label="Quick actions"></div></section>
- <section class="blk dc-home"><div class="sh"><h2>RM Training Academy</h2></div>
-  <div class="card feature dstart"><div class="dtxt"><span class="tag">Training</span><h3>Training for Revitalize Mixers managers</h3><p style="margin:0;color:var(--muted);font-size:14px">Open the RM Training Academy in the Manager Portal. It opens in a new tab.</p></div><div class="btns" style="margin:0"><button class="btn pri" onclick="window.open(ACADEMY,'_blank','noopener')">Open the RM Training Academy →</button></div></div></section>
+ <section class="blk dc-home"><div class="sh"><h2>Revitalize Academy</h2></div>
+  <div class="card feature dstart"><div class="dtxt"><span class="tag">Training</span><h3>Training for Revitalize Mixers managers</h3><p style="margin:0;color:var(--muted);font-size:14px">Open the Revitalize Academy in the Manager Portal. It opens in a new tab.</p></div><div class="btns" style="margin:0"><button class="btn pri" onclick="window.open(ACADEMY,'_blank','noopener')">Open the Revitalize Academy →</button></div></div></section>
 
  <section class="blk dc-home"><div class="sh"><h2>Discipline Center</h2></div>
   <div class="card feature dstart"><div class="dtxt"><span class="tag">Start here</span><h3>Not sure which discipline process to use?</h3><p style="margin:0;color:var(--muted);font-size:14px">There are two: Shop Attendance (points, shop hourly employees only) and Employee Discipline (performance, conduct, and policy violations, all employees). Answer one quick question and we'll point you to the right process and form.</p></div><div class="btns" style="margin:0"><button class="btn pri" onclick="goChk('disc','dcS2')">Pick the process →</button></div></div>
@@ -1202,7 +1233,7 @@ function ask(t){if(!t)return;const a=$('#answer');a.style.display='block';
  [['Start Here (first week)','hpStart','start here new manager first week getting started begin onboarding'],['Common questions (FAQ)','hpFaq','faq faqs common questions answers help how do i'],['Glossary','hpGloss','glossary definitions terms meaning what is pip points protected leave exempt acknowledgement'],['Who to contact','hpContacts','contact contacts who to call phone email directory hr payroll it safety helpdesk']].forEach(r=>R.push({t:r[0],k:'Page',x:r[2],go:`goChk('help','${r[1]}')`,b:4}));
  const tl=n=>{const i=TILES.findIndex(x=>x.n===n);return i<0?-1:i};
  const ben=TILES.find(x=>x.n==='Benefits');
- [['HR Employee Handbook','Handbook','handbook employee policies hr',`window.open(HANDBOOK,'_blank','noopener')`],['Safety Handbook','Handbook','safety handbook',`openLink(0)`],['Safety Data Sheets (SDS)','Safety','sds msds safety data sheet sheets chemical paint product binder',`openSDS()`],['Emergency Routes and Assembly Points','Safety','emergency evacuation assembly points routes weather shelter tornado fire loris hobart south carolina indiana',`openLink(SAFE_LINKS.findIndex(l=>/Emergency/.test(l.n)))`],['AED and First Aid Maps','Safety','aed defibrillator first aid map kit location hobart indiana south carolina loris',`openLink(SAFE_LINKS.findIndex(l=>/AED/.test(l.n)))`],['Corrective Action and Discipline policy','Policy','discipline corrective action progressive policy',`window.open(CAD,'_blank','noopener')`],['RM Training Academy','Link','training academy learn learning course class classes onboarding new manager',`window.open(ACADEMY,'_blank','noopener')`],['Paycom','Link','paycom payroll time punch points pto timecard',`openPaycom()`],['IT Helpdesk (email)','Email','it helpdesk help desk computer password email printer tech support',`openMail(${tl('IT Helpdesk')})`,2.5],['Manager Hub Help (email)','Email','manager hub help access permissions not working broken problem',`openMail(${tl('Manager Hub Help')})`],['Benefits','Link','benefits insurance health 401k',ben&&ben.u?`window.open('${ben.u}','_blank','noopener')`:`toast('Link not added yet.')`],['Weekly Safety Talks','Safety','safety talk toolbox weekly library',`goTalks()`],["This week's safety talk",'Safety','safety talk toolbox weekly this week current today',`openTalk(tkWeek())`]].forEach(r=>R.push({t:r[0],k:r[1],x:r[2],go:r[3],b:r[4]||1.5}));
+ [['HR Employee Handbook','Handbook','handbook employee policies hr',`window.open(HANDBOOK,'_blank','noopener')`],['Safety Handbook','Handbook','safety handbook',`openLink(0)`],['Safety Data Sheets (SDS)','Safety','sds msds safety data sheet sheets chemical paint product binder',`openSDS()`],['Emergency Routes and Assembly Points','Safety','emergency evacuation assembly points routes weather shelter tornado fire loris hobart south carolina indiana',`openLink(SAFE_LINKS.findIndex(l=>/Emergency/.test(l.n)))`],['AED and First Aid Maps','Safety','aed defibrillator first aid map kit location hobart indiana south carolina loris',`openLink(SAFE_LINKS.findIndex(l=>/AED/.test(l.n)))`],['Corrective Action and Discipline policy','Policy','discipline corrective action progressive policy',`window.open(CAD,'_blank','noopener')`],['Revitalize Academy','Link','rm training academy revitalize academy learn learning course class classes onboarding new manager',`window.open(ACADEMY,'_blank','noopener')`],['Paycom','Link','paycom payroll time punch points pto timecard',`openPaycom()`],['IT Helpdesk (email)','Email','it helpdesk help desk computer password email printer tech support',`openMail(${tl('IT Helpdesk')})`,2.5],['Manager Hub Help (email)','Email','manager hub help access permissions not working broken problem',`openMail(${tl('Manager Hub Help')})`],['Benefits','Link','benefits insurance health 401k',ben&&ben.u?`window.open('${ben.u}','_blank','noopener')`:`toast('Link not added yet.')`],['Weekly Safety Talks','Safety','safety talk toolbox weekly library',`goTalks()`],["This week's safety talk",'Safety','safety talk toolbox weekly this week current today',`openTalk(tkWeek())`]].forEach(r=>R.push({t:r[0],k:r[1],x:r[2],go:r[3],b:r[4]||1.5}));
  SOPS.forEach(g=>g.items.forEach(it=>{if(it.u)R.push({t:it.n,k:(/manual/i.test(g.sec)?'Manual':'SOP')+' · '+g.sec.replace(' & Part Manuals',''),x:(it.d||'')+' sop sops manual manuals procedure procedures folder',go:`sopOpen('${it.u}')`,b:1.5})}));
  for(const id in FORMS){const F=FORMS[id];R.push({t:F.n,k:id==='si'||id==='ws'?'Template':'Microsoft Form',x:F.cat+' form',go:`openForm('${id}')`,g:`openGuide('${id}')`,b:2})}
  for(const c in POL)POL[c].forEach(n=>R.push({t:n,k:'Policy · '+c,x:c,go:`window.open('${polUrl(n)}','_blank','noopener')`,b:0}));
@@ -1219,6 +1250,7 @@ function hl(t,W){const d=document.createElement('textarea');d.innerHTML=t;const 
  return s.split(new RegExp('('+ws.join('|')+')','gi')).map((p,i)=>i%2?'<mark>'+esc(p)+'</mark>':esc(p)).join('')}
 const SRI={page:'<path d="M4 5h16v14H4z"/><path d="M4 9h16"/>',form:'<path d="M14 3H6a1 1 0 00-1 1v16a1 1 0 001 1h12a1 1 0 001-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',pol:'<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21V5"/>',doc:'<path d="M14 3H6a1 1 0 00-1 1v16a1 1 0 001 1h12a1 1 0 001-1V8z"/><path d="M14 3v5h5"/>',safe:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>'};
 function srIcon(k){const p=/^Page/.test(k)?SRI.page:/^(Form|Microsoft|Template)/.test(k)?SRI.form:/^Policy/.test(k)?SRI.pol:/^Safety/.test(k)?SRI.safe:SRI.doc;return '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'}
+const VIDEOS={checklist:''};/* Add each video link here when the Academy videos are ready. A "Watch the video" button appears only when a link is set. */
 const ACADEMY="https://ozinga.sharepoint.com/sites/RM-ManagerPortal-RMTrainingAcademy";
 const HANDBOOK="https://ozinga.sharepoint.com/:f:/r/sites/RMHumanResources/Shared%20Documents/Human%20Resources%20Library/Human%20Resources%20Library/01%20-%20Employee%20Handbook/CURRENT%20HANDBOOK?d=wd45d3538cc7047deb043a988551c9aab&csf=1&web=1&e=gJwAwc";
 const CAD="https://ozinga.sharepoint.com/:f:/r/sites/RMHumanResources/Shared%20Documents/Human%20Resources%20Library/Human%20Resources%20Library/02%20-%20All%20Policies/Corrective%20Action%20and%20Discipline?d=w9fbd5c6066634a2e8ef3e2fbcd6edad0&csf=1&web=1&e=nll3ak";
@@ -1411,7 +1443,7 @@ const CHK=[
   ['Annual goal setting with every employee','The employee writes their goals first (online, or on paper if they have no company email). You go over them together and agree on the final goals. You will review them at every quarterly check-in.',["openForm('ar')","openGuide('ar')","openPrint('ar')"],['Open the form','How to fill it out','Printable copy']]]]];
 const WHO={shop:'Shop only',office:'Office only'};
 $('#chk').innerHTML=hero('Manager Checklist','Pick Shop or Office to see your checklist. Tap a button to open the right page or form.')+
-`<div class="wrap pull"><div class="card chk-top"><p style="margin:0;font-size:15px;flex:1 1 220px;min-width:200px"><b id="chkwho">Shop manager checklist</b><br>Use this list every week. Each row tells you what to do for your employees and where to find the form.</p><div class="seg" role="group" aria-label="Show the checklist for"><button class="on" data-w="shop" aria-pressed="true">I manage Shop</button><button data-w="office" aria-pressed="false">I manage Office</button></div><div class="cp"><div class="prog"><i id="ckb"></i></div><span id="ckt" aria-live="polite" style="font-size:13px;color:var(--muted)"></span></div><div class="btns" style="margin:0"><button class="btn sec" onclick="window.print()">Print this list</button></div></div>`+
+`<div class="wrap pull"><div class="card chk-top"><p style="margin:0;font-size:15px;flex:1 1 220px;min-width:200px"><b id="chkwho">Shop manager checklist</b><br>Use this list every week. Each row tells you what to do for your employees and where to find the form.</p><div class="seg" role="group" aria-label="Show the checklist for"><button class="on" data-w="shop" aria-pressed="true">I manage Shop</button><button data-w="office" aria-pressed="false">I manage Office</button></div><div class="cp"><div class="prog"><i id="ckb"></i></div><span id="ckt" aria-live="polite" style="font-size:13px;color:var(--muted)"></span></div><div class="btns" style="margin:0">${VIDEOS.checklist?`<button class="btn pri" onclick="window.open(VIDEOS.checklist,'_blank','noopener')">Watch the video</button>`:''}<button class="btn sec" onclick="window.print()">Print this list</button><button class="btn sec" id="ckclr" type="button">Clear checks</button></div></div>`+
 CHK.map((g,gi)=>`<div class="chk-grp"><h3 class="chk-g">${g[0]}<span class="gc" id="gc${gi}"></span></h3>`+g[1].map(r=>`<div class="doc chk-row" data-who="${r[4]||'all'}" style="flex-wrap:wrap"><label class="ck"><input type="checkbox" data-g="${gi}" aria-label="${String(r[0]).replace(/"/g,'&quot;')}"></label><div style="flex:1;min-width:200px"><b>${r[0]}</b><span class="m">${r[1]}</span></div>${r[2]?`<div class="btns" style="margin:0">${[].concat(r[2]).map((a,k)=>`<button class="btn ${k?'sec':'pri'}" style="padding:8px 14px" onclick="${a}">${[].concat(r[3])[k]}</button>`).join('')}</div>`:''}</div>`).join('')+`</div>`).join('')+`</div>`;
 let chkWho='shop';
 function chkCount(){const rows=[...$('#chk').querySelectorAll('.chk-row')],vis=rows.filter(r=>r.dataset.who==='all'||r.dataset.who===chkWho);
@@ -1421,6 +1453,19 @@ function chkCount(){const rows=[...$('#chk').querySelectorAll('.chk-row')],vis=r
 $('#chk').addEventListener('change',e=>{const c=e.target;if(!c.matches('.ck input'))return;c.closest('.chk-row').classList.toggle('done',c.checked);chkCount()});
 $('#chk').querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{chkWho=b.dataset.w;$('#chkwho').textContent=chkWho==='shop'?'Shop manager checklist':'Office manager checklist';$('#chk').querySelectorAll('.seg button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});chkCount()});
 chkCount();
+(function(){const c=$('#chk');
+ c.querySelectorAll('.chk-grp').forEach((g,i)=>g.id='cg'+i);
+ const nav=document.createElement('div');nav.className='chk-jump';
+ nav.innerHTML='<div class="cj-in" role="navigation" aria-label="Jump to a section">'+CHK.map((g,gi)=>'<a href="#cg'+gi+'" data-gi="'+gi+'">'+g[0].charAt(0).toUpperCase()+g[0].slice(1)+'</a>').join('')+'</div><span class="cj-p" id="cjp"></span>';
+ c.querySelector('.chk-top').after(nav);
+ const hh=()=>{const h=document.querySelector('header.top');document.documentElement.style.setProperty('--hh',(h?h.offsetHeight:74)+'px')};hh();addEventListener('resize',hh);setTimeout(hh,600);
+ nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const g=document.getElementById('cg'+a.dataset.gi);if(!g)return;
+  const off=(document.querySelector('header.top')||{offsetHeight:74}).offsetHeight+nav.offsetHeight+16;scrollTo({top:g.getBoundingClientRect().top+scrollY-off,behavior:'smooth'})});
+ const base=chkCount;
+ chkCount=function(){base();nav.querySelectorAll('a').forEach(a=>{const g=document.getElementById('cg'+a.dataset.gi);a.hidden=!g||g.hidden});const t=document.getElementById('ckt');document.getElementById('cjp').textContent=t?t.textContent.replace(' complete',''):''};
+ chkCount();
+ document.getElementById('ckclr').onclick=()=>{c.querySelectorAll('.ck input').forEach(x=>{x.checked=false;x.closest('.chk-row').classList.remove('done')});chkCount()};
+})();
 
 /* report */
 $('#rep').innerHTML=hero('Report a Concern','Harassment, discrimination, retaliation, threats, and other serious concerns. Know what to do and who to call.')+
@@ -1472,7 +1517,7 @@ const DET=(t,id)=>'<details class="dx-help"><summary>'+t+'</summary><div id="'+i
 function formGridA(ids){return '<div id="dxfA" style="margin-top:28px"><h3 style="font:700 24px var(--fh);color:var(--navy);margin:0 0 4px">Shop attendance discipline forms</h3><p style="margin:0 0 10px;color:var(--muted);font-size:14px">Microsoft Forms, no paper copies. Fill out coaching, verbal, and written forms when you are preparing to meet, but submit them after the employee has chosen I agree or I disagree. Suspension and termination are requests: submit right away.</p><div class="fgA">'+ids.map(i=>'<div class="formbox" style="margin:0"><h3>'+FORMS[i].n+'</h3>'+formBtns(i)+'</div>').join('')+'</div></div>'}
 $('#pA').innerHTML=scope('A')+ATRULE+'<h3 id="dxchkA" style="font:700 26px var(--fh);color:var(--navy);margin:28px 0 6px">Procedure</h3><p style="margin:0 0 12px;color:var(--muted);font-size:14px">The checkboxes are a guide only. Nothing is saved or sent.</p>'+steps([["Check Paycom first","Look up the employee's current points in Paycom. Make sure every attendance change is documented and entered in Paycom before you move forward with any discipline. Confirm the date, time, and type of the event.","Same day","You"],["Protected exceptions: no points","Before you assign any points, make sure the event is not protected. If one of these applies, stop. Do not assign points and do not move further in the process. Reach out to HR.","Same day","You → HR",HRBTN+DET('See the list of protected exceptions','dProt')],["Assign points","Use the points table and calculator. The total decides the level of action.","Same day","You",DET('Open the points table and calculator','dPts')],["Pick the form","Open the "+fl('sac','Coaching Report')+", "+fl('svw','Verbal Warning')+", or "+fl('sww','Written Warning')+" that matches the points level. Fill it out when you are preparing to meet with the employee. The employee chooses I agree or I disagree at the end of the form, after you have gone through it together, and only then do you submit it.<p style=\"margin:10px 0 0 22px\">At 6 or 9 points (new hires: 1 or 3), HR has to review and approve the written or final written warning before you meet. For a suspension, or for termination at 12 points (new hires: 6), fill out the relevant "+fl('ssus','suspension request')+" or "+fl('ster','termination request')+". HR and the President decide before anyone meets with the employee.</p>","Before the meeting","You → HR",DET('Point thresholds','dThr')],["Hold the meeting, then submit","Meet privately, share the facts, and let the employee respond. Type their response into the form and have them choose I agree or I disagree on the screen. Then submit the form. If the employee disagrees, the warning still stands. It only records that they do not agree, and it is saved in their file. Written warnings: HR prints it for signature.","After approval","You + employee"]],true)+formGridA(['sac','svw','sww','ssus','ster']);
 [['dProt','attProt'],['dPts','attPts'],['dThr','attThr']].forEach(a=>{const d=document.getElementById(a[0]),c=document.getElementById(a[1]);if(d&&c)d.appendChild(c)});
-$('#pB').innerHTML=scope('B')+SUBRULE+`<section class="blk"><div class="sh"><h2>Escalation ladder · Standard</h2></div>
+$('#pB').innerHTML=scope('B')+SUBRULE+`<section class="blk"><div class="sh"><h2>Escalation ladder · Employee Discipline</h2></div>
   <div class="ladder">
    <div class="rung"><h4>Coaching</h4><small>Fill out the Coaching Report. Submit after the employee has chosen I agree or I disagree.</small></div>
    <div class="rung"><h4>Verbal</h4><small>Fill out the Verbal Warning form. Submit after the employee has chosen I agree or I disagree.</small></div>
@@ -1511,7 +1556,7 @@ const TILES=[{n:'Paycom',u:PAYCOM_URL,i:`<svg viewBox="0 0 24 24" width="22" hei
  {n:'HR Handbook',u:HANDBOOK,i:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 9c0 6-8 11-8 11z"/></svg>`},
  {n:'Manager Hub Help',m:'hannahmatulis@revitalizemixers.com',subj:'Manager Hub help',body:'Describe%20the%20problem%20(for%20example%2C%20you%20cannot%20open%20the%20Hub%2C%20a%20button%20does%20not%20work%2C%20or%20you%20need%20access):%0D%0A%0D%0AYour%20name%20and%20location:%0D%0A',title:'Manager Hub Help',tag:'Manager Hub',msg:'Email HR for anything about <b>Manager Hub access</b> or if something in the Hub is <b>not working</b>.',i:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>`},
  {n:'Benefits',u:'https://ozinga.sharepoint.com/:f:/r/sites/RMHumanResources/Shared%20Documents/Human%20Resources%20Library/Human%20Resources%20Library/06%20-%20Compensation%20and%20Benefits/Benefits%20Package%20-%20Complete?d=w05d0aeff298848f5a4f90f7cd9d0de80&csf=1&web=1&e=zxzHWo',i:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 9c0 6-8 11-8 11z"/></svg>`},
- {n:'RM Training Academy',u:ACADEMY,i:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5M22 9v6"/></svg>`},
+ {n:'Revitalize Academy',u:ACADEMY,i:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5M22 9v6"/></svg>`},
 ];
 const IC=d=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 TILES.push(
@@ -1529,7 +1574,7 @@ TILES.push(
  {n:'Common Questions',f:"goChk('help','hpFaq')",i:IC('<path d="M9.5 9a2.5 2.5 0 115 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"/><circle cx="12" cy="12" r="9"/>')},
  {n:'Glossary',f:"goChk('help','hpGloss')",i:IC('<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/>')},
  {n:'Who to Contact',f:"goChk('help','hpContacts')",i:IC('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>')});
-const QGROUPS=[['Discipline and attendance',['Pick the Process','Log Shop Attendance','Employee Discipline']],['Reviews and check-ins',['30/60/90 and Quarterly Reviews','Check-in Questions']],['Safety',['Safety','Weekly Safety Talks','Report a Near Miss','Fill Out a Safety Incident Report']],['Payroll, HR and IT',['Paycom','HR Handbook','Benefits','IT Helpdesk','Manager Hub Help']],['Manager tools',['Manager Checklist','SOPs & Manuals','RM Training Academy']],['Concerns',['Report a Concern','Suspected Impairment']],['Help and guides',['Start Here','Common Questions','Glossary','Who to Contact'],'ctr']];
+const QGROUPS=[['Discipline and attendance',['Pick the Process','Log Shop Attendance','Employee Discipline']],['Reviews and check-ins',['30/60/90 and Quarterly Reviews','Check-in Questions']],['Safety',['Safety','Weekly Safety Talks','Report a Near Miss','Fill Out a Safety Incident Report']],['Payroll, HR and IT',['Paycom','HR Handbook','Benefits','IT Helpdesk','Manager Hub Help']],['Manager tools',['Manager Checklist','SOPs & Manuals','Revitalize Academy']],['Concerns',['Report a Concern','Suspected Impairment']],['Help and guides',['Start Here','Common Questions','Glossary','Who to Contact'],'ctr']];
 
 /* Start Here, FAQ, Glossary, Contacts (no names or dates, so nothing here needs regular updating) */
 (function(){
@@ -1587,12 +1632,11 @@ window.renderHelp=function(){$('#help').innerHTML=hero('Start Here','New to the 
 <p style="margin:0 0 14px;color:var(--muted)">Do these in order. Each one takes a few minutes.</p>
 <div class="hpg">
 ${stepCard(1,'Save the Hub','Bookmark this page, or pin it in Teams, so it is one tap away.','Go to the Home page',"show('home')")}
-${stepCard(2,'Take the RM Training Academy','Training for managers, in the Manager Portal. It opens in a new tab.','Open the Academy',"window.open(ACADEMY,'_blank','noopener')")}
-${stepCard(3,'Learn the Manager Checklist','What to do every shift, every week, and at set points in the year.','Open the checklist',"show('chk')")}
-${stepCard(4,'Know the two discipline processes','Shop Attendance Discipline and Employee Discipline. The Discipline Center walks you through it.','Open the Discipline Center',"show('disc')")}
-${stepCard(5,'Know the safety basics','How to report a near miss or an incident, and where this week\'s safety talk is.','Open Safety',"show('safe')")}
-${stepCard(6,'Know your reviews','The Day 30, 60, and 90 check-ins for new hires, and quarterly and annual reviews.','Open Reviews',"show('rev')")}
-${stepCard(7,'Know who to ask','HR, Safety, IT, and Payroll, with how to reach each one.','See who to contact',"dcGo('hpContacts')")}
+${stepCard(2,'Learn the Manager Checklist','What to do every shift, every week, and at set points in the year.','Open the checklist',"show('chk')")}
+${stepCard(3,'Know the two discipline processes','Shop Attendance Discipline and Employee Discipline. The Discipline Center walks you through it.','Open the Discipline Center',"show('disc')")}
+${stepCard(4,'Know the safety basics','How to report a near miss or an incident, and where this week\'s safety talk is.','Open Safety',"show('safe')")}
+${stepCard(5,'Know your reviews','The Day 30, 60, and 90 check-ins for new hires, and quarterly and annual reviews.','Open Reviews',"show('rev')")}
+${stepCard(6,'Know who to ask','HR, Safety, IT, and Payroll, with how to reach each one.','See who to contact',"dcGo('hpContacts')")}
 </div></section>
 <section class="blk" id="hpFaq"><div class="sh"><h2>Common questions</h2></div>
 ${FAQ.map(g=>`<h3 class="hph">${g[0]}</h3>`+acc(g[1])).join('')}</section>
@@ -1635,7 +1679,7 @@ const SAFE_LINKS=[
  {n:'PPE hazard assessment',d:'Required PPE by task and area',u:''},
  {n:'Safety data sheets (SDS)',d:'How to find a safety data sheet, with screenshots',u:'',g:'sds'},
  {n:'Emergency routes and assembly points',d:'Loris, South Carolina and Hobart, Indiana',u:'https://ozinga.sharepoint.com/:f:/r/sites/RMSafety-FormsandSOPs/Shared%20Documents/Emergency%20Routes%20and%20Assembly%20Points?d=we10fb348fb8742ca86e47262c62df726&csf=1&web=1&e=Naq3g3'},
- {n:'AED and first aid maps',d:'Hobart, Indiana. The South Carolina map will be added.',u:'https://ozinga.sharepoint.com/:f:/r/sites/RMSafety-FormsandSOPs/Shared%20Documents/Hobart,%20Indiana%20AED%20and%20First%20Aid%20Map?d=wf6e4389decf8444086aca32156139b82&csf=1&web=1&e=cAb5E2'},
+ {n:'AED and first aid maps',d:'AED and first aid kit locations for each site',u:'https://ozinga.sharepoint.com/:f:/r/sites/RMSafety-FormsandSOPs/Shared%20Documents/AED%20and%20First%20Aid%20Maps?d=wf6e4389decf8444086aca32156139b82&csf=1&web=1&e=1quId2'},
  {n:'Near Miss SOP',d:'How near misses are reported and handled',u:'https://ozinga.sharepoint.com/:f:/s/RMSafety-FormsandSOPs/IgAHKxCiHQe5SqvltX31Cd-hAcdr4ciYHqLW4iL7Mh8ZucM?e=unBdNA'}];
 /* Documents list: built from FORMS and SAFE_LINKS so names and links always match. Entry: [name, filter category, type, url, sub-label] */
 (function(){const F=k=>[FORMS[k].n,k==='nm'||k==='si'||k==='ws'||k==='rs'?'Safety':'HR',k==='si'||k==='ws'?'Template':'Microsoft Form',FORMS[k].url,FORMS[k].cat];
@@ -1783,7 +1827,7 @@ const man=SOPS.find(g=>g.sec==='Truck & Part Manuals').items[0];
 const MENUS={
  disc:{go:'Discipline Center',cols:[{items:[{t:'Pick the process',fn:()=>goChk('disc','dcS2')},{t:'Shop attendance (points and forms)',fn:()=>show('att')},{t:'Employee discipline (and forms)',fn:()=>show('std')}]}]},
  safe:{go:'Safety',cols:[{items:[{t:'Report a near miss',fn:()=>openGuide('nm')},{t:'Report a safety incident',fn:()=>openGuide('si')},{t:'Witness statement',fn:()=>openGuide('ws')},{t:'Weekly safety talks',fn:()=>goTalks()},{t:'Safety handbook',fn:op(SAFE_LINKS[0].u)},{t:'Emergency routes and assembly points',fn:()=>openLink(SAFE_LINKS.findIndex(l=>/Emergency/.test(l.n)))},{t:'AED and first aid maps',fn:()=>openLink(SAFE_LINKS.findIndex(l=>/AED/.test(l.n)))},{t:'Safety documents',fn:go1('safe','slinks')}]}]},
- help:{go:'Start Here',cols:[{items:[{t:'Your first week',fn:()=>goChk('help','hpStart')},{t:'Common questions',fn:()=>goChk('help','hpFaq')},{t:'Glossary',fn:()=>goChk('help','hpGloss')},{t:'Who to contact',fn:()=>goChk('help','hpContacts')},{t:'RM Training Academy',fn:op(ACADEMY)}]}]},
+ help:{go:'Start Here',cols:[{items:[{t:'Your first week',fn:()=>goChk('help','hpStart')},{t:'Common questions',fn:()=>goChk('help','hpFaq')},{t:'Glossary',fn:()=>goChk('help','hpGloss')},{t:'Who to contact',fn:()=>goChk('help','hpContacts')}]}]},
 rev:{go:'Reviews',cols:[{items:[{t:'Day 30 check-in',fn:()=>goChk('rev','rv-r30')},{t:'Day 60 check-in',fn:()=>goChk('rev','rv-r60')},{t:'Day 90 check-in',fn:()=>goChk('rev','rv-r90')},{t:'Quarterly check-in',fn:()=>goChk('rev','rv-q')},{t:'Annual goal setting',fn:()=>goChk('rev','rv-ar')}]}]},
  rep:{go:'Report a Concern',cols:[{items:[{t:'An employee reported a concern, or I saw it',fn:()=>{show('rep');setTimeout(()=>rhr(0),60)}},{t:'The concern involves HR or leadership',fn:()=>{show('rep');setTimeout(()=>rhr(1),60)}},{t:'Someone is in danger (call 911)',fn:()=>{show('rep');setTimeout(()=>rhr(2),60)}}]}]},
  library:{go:'Policies',cols:[{items:[{t:'Policies',fn:()=>goPol()},{t:'Current Handbook',fn:op(HANDBOOK)},{t:'SOPs & Manuals',fn:()=>show('sops')},{t:'Forms',fn:()=>show('forms')}]}]},
