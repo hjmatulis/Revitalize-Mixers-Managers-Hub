@@ -4,6 +4,8 @@ Add a new entry at the top each time you publish. Keep entries short: date, what
 
 ## Dec 28, 2026
 
+- Start With HR question: the third choice now reads "I'm not sure" (was "Attendance issue for someone who is not shop hourly, or I'm not sure"). It still leads to the same Start With HR answer.
+
 - **AED link changed to a folder-path link** (opens Shared Documents > AED and First Aid Maps in RM Safety). The copied share link still carried the ID of the old Hobart folder, so SharePoint showed "Unknown render failure."
 - **AED and first aid maps link fixed.** It now opens the "AED and First Aid Maps" folder (the old link pointed to a Hobart-only folder that no longer works). The card description now reads "AED and first aid kit locations for each site." The link is used by the Safety card, the Safety drop-down and search.
 
