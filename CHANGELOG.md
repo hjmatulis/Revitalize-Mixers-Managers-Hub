@@ -2,6 +2,11 @@
 
 Add a new entry at the top each time you publish. Keep entries short: date, what changed, who did it.
 
+## Dec 29, 2026
+
+- 60-day and 90-day check-in guides: the form is only the employee and the supervisor conducting the review. Question 1 is now Employee Name and question 2 is Supervisor conducting review. Removed the old questions 15 and 16 about manager support, so the last three questions are now 15, 16 and 17. Removed the optional "Meet with the manager" step and the manager meeting line. The numbering assumes the Microsoft Form was changed the same way.
+- Start With HR question: the "Any employee" choice now reads "Any employee: work quality, safety, behavior, a policy violation, or non-shop tardiness." It still opens Employee Discipline.
+
 ## Dec 28, 2026
 
 - Start With HR question: the third choice now reads "I'm not sure" (was "Attendance issue for someone who is not shop hourly, or I'm not sure"). It still leads to the same Start With HR answer.
